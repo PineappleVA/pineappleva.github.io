@@ -1,9 +1,37 @@
 {
   "posts": [
-    { "slug": "pineapple-games-en-pausa", "file": "2026-11-11.md", "banner": "banner.jpg" },
-    { "slug": "de-school-utilities-a-study-plus", "file": "2026-10-04.md", "banner": "banner.png" },
-    { "slug": "septiembre-ya-esta-aqui", "file": "2026-09-15.md", "banner": "banner.png" },
-    { "slug": "que-estamos-haciendo", "file": "2026-09-12.md", "banner": "banner.png" },
-    { "slug": "ya-tenemos-web-nueva", "file": "2026-09-12.md", "banner": "banner.png" }
+    {
+      "slug": "adios-a-y",
+      "file": "2026-12-02.md",
+      "banner": "banner.jpg",
+      "banner_alt": "Una burbuja de conversación de papel negro, doblada y cerrada, sobre papel crema; a su lado queda un pequeño cuadrado ámbar.",
+      "banner_w": 1600,
+      "banner_h": 873
+    },
+    {
+      "slug": "pineapple-games-en-pausa",
+      "file": "2026-11-11.md",
+      "banner": ""
+    },
+    {
+      "slug": "de-school-utilities-a-study-plus",
+      "file": "2026-10-04.md",
+      "banner": ""
+    },
+    {
+      "slug": "septiembre-ya-esta-aqui",
+      "file": "2026-09-15.md",
+      "banner": ""
+    },
+    {
+      "slug": "que-estamos-haciendo",
+      "file": "2026-09-12.md",
+      "banner": ""
+    },
+    {
+      "slug": "ya-tenemos-web-nueva",
+      "file": "2026-09-12.md",
+      "banner": ""
+    }
   ]
 }

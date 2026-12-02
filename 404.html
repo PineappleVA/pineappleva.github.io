@@ -14,25 +14,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <title>404 · Página no encontrada · Pineapple VA</title>
   <meta name="description" content="Esta página no existe, pero Pineapple sigue en pie.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131007">
+  <meta name="theme-color" content="#f7f6f2">
 
   <!-- Rutas ABSOLUTAS a propósito: esta página también se sirve en rutas
        limpias (/proyectos, /blog/<slug>) y las relativas se romperían. -->
   <link rel="icon" type="image/png" href="/assets/img/pineapple.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="light dark">
   <script>
-    /* Tema: se aplica ANTES de pintar para evitar parpadeo.
-       Orden: localStorage('pa-theme') -> prefers-color-scheme -> dark */
+    /* Tema: claro por defecto; solo se recuerda la elección del usuario. */
     (function () {
       var t = null;
       try { t = localStorage.getItem('pa-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') {
-        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-      }
+      if (t !== 'light' && t !== 'dark') t = 'light';
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#131007');
+      if (m) m.setAttribute('content', t === 'light' ? '#f7f6f2' : '#0b0b09');
     })();
   </script>
   <!-- Rutas limpias: se resuelven ANTES de pintar.
@@ -42,14 +39,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
        cuerpo queda oculto; 2) se lanza la descarga de la página real, que
        el router reutiliza. Si algo falla, se retira la marca y se ve el 404. -->
   <style>
-    html[data-routing] { background: #131007; }
-    html[data-routing][data-theme="light"] { background: #f6f4ee; }
+    html[data-routing] { background: #0b0b09; }
+    html[data-routing][data-theme="light"] { background: #f7f6f2; }
     html[data-routing] body { visibility: hidden !important; }
   </style>
   <script>
     (function () {
       var path = location.pathname.replace(/\/+$/, "") || "/";
-      if (path === "/juegos") { location.replace("/"); return; }
+      if (path === "/juegos") { location.replace("https://pineappleva.github.io/Games/"); return; }
       var mPost = path.match(/^\/blog\/([A-Za-z0-9\-]+)$/);
       var mPage = path.match(/^\/(proyectos|blog|comunidad|equipo|contacto)$/);
       if (!mPost && !mPage) return;
@@ -68,10 +65,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       setTimeout(function () { root.removeAttribute("data-routing"); }, 6000);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261111">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202g">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -84,21 +81,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-        <img src="/assets/img/pineapple.png" alt="" width="34" height="34">
-        <span><span translate="no">Pineapple</span><small>Making things a little bit better</small></span>
+        <span translate="no">Pineapple</span>
       </a>
 
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre tema oscuro y claro" title="Cambiar tema">
-        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
-        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
+      <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li class="dropdown">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">
+              Información
+              <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="dropdown-menu" hidden>
+              <li><a href="/proyectos/">Proyectos</a></li>
+              <li><a href="/comunidad/">Comunidad</a></li>
+              <li><a href="/equipo/">Equipo</a></li>
+              <li><a href="/contacto/">Contacto</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre tema oscuro y claro" title="Cambiar tema">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú">
+          <svg class="ico-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="ico-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="error-hero">
       <div class="wrap">
-        <p class="big"><span>404</span> 🍍</p>
+        <p class="big"><span>404</span></p>
         <h1>Esta página se ha escapado</h1>
         <p class="lead lead--tight">
           O nunca existió o la hemos movido. Da igual: el resto de la web sigue ahí.
@@ -111,13 +132,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-bottom footer-bottom--plain">
-      <p>© <span id="year">2026</span> <span translate="no">Pineapple</span> · Hecho con 🍍 en Valladolid</p>
-      <p><a href="https://statuspage.incident.io/pineappleva" target="_blank" rel="noopener">Estado del servicio ↗</a></p>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+            <span translate="no">Pineapple</span>
+        </a>
+        <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
+        Webs y herramientas para clase, en español.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Enlaces del sitio">
+        <h3>Explora</h3>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/comunidad/">Comunidad</a></li>
+          <li><a href="/equipo/">Equipo</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><a href="https://statuspage.incident.io/pineappleva" target="_blank" rel="noopener">Estado del servicio ↗</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Nuestros proyectos">
+        <h3>Proyectos</h3>
+        <ul>
+          <li><a href="/proyectos/study-plus/">Study+</a></li>
+          <li><a href="/proyectos/better-discovery/">Better Discovery</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Síguenos">
+        <h3>Síguenos</h3>
+        <ul>
+          <li><a href="https://github.com/PineappleVA" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://x.com/pineapplevacorp" target="_blank" rel="noopener">X (Twitter) ↗</a></li>
+          <li><a href="https://www.youtube.com/@pacorp-oficial" target="_blank" rel="noopener">YouTube ↗</a></li>
+          <li><a href="mailto:pineapplevacorp@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> <span translate="no">Pineapple</span> · <span translate="no">Making things a little bit better</span></p>
+      <p>Valladolid, España</p>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=20261111" defer></script>
+  <script src="/assets/js/main.js?v=20261202g" defer></script>
   <script>
   /* ============================================================
      Enrutador de URLs limpias (GitHub Pages)

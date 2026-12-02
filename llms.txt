@@ -1,21 +1,23 @@
 # Pineapple VA
 
-> Pineapple VA es un equipo de Valladolid (España) que diseña webs
-> y herramientas para colegios. Publica todo gratis y sin registro
-> en pineappleva.github.io.
+> Pineapple VA es un equipo de Valladolid (España) que hace webs
+> y herramientas para colegios. Study+ es gratis; Better Discovery
+> tiene un plan gratis y otro de pago. Todo en español.
 
-Pineapple VA (también conocido como "Pineapple" o "PineappleVA") es un
-equipo pequeño de Valladolid, España, que crea productos digitales para el
-entorno escolar: webs y herramientas de clase. Todo lo que construye
-se publica gratis, en español y sin registro.
+Pineapple VA (también "Pineapple" o "PineappleVA") es un equipo pequeño
+de Valladolid. Empezó haciendo utilidades para el Safa-Grial y ahora
+mantiene Study+ y Better Discovery.
 
-## Productos
+## Proyectos
 
-- **Study+** (antes School Utilities) — espacio de organización para el día a día
-  en clase (temporizadores, contadores, generadores). De momento disponible
-  solo en el colegio Safa-Grial de Valladolid.
-- **Y** — red social del equipo, online.
-- **Better Discovery** — proyecto en desarrollo.
+- **Study+** (antes School Utilities) — organización del día a día en clase:
+  tareas, tiempos, materiales y utilidades como temporizadores y contadores.
+  Se usa a diario en el Safa-Grial y de momento solo está disponible allí.
+  https://pineappleva.github.io/proyectos/study-plus/
+- **Better Discovery** — galería comunitaria para publicar creaciones HTML
+  y descubrir las de otras personas. Explorar no pide cuenta; publicar
+  requiere una cuenta gratis. El plan Discovery+ cuesta 3,99 € al mes.
+  https://pineappleva.github.io/proyectos/better-discovery/
 
 ## Datos
 
@@ -31,8 +33,8 @@ se publica gratis, en español y sin registro.
 ## Enlaces
 
 - Inicio: https://pineappleva.github.io/
-- Proyectos: https://pineappleva.github.io/proyectos
-- Blog: https://pineappleva.github.io/blog
-- Comunidad: https://pineappleva.github.io/comunidad
-- Equipo: https://pineappleva.github.io/equipo
-- Contacto: https://pineappleva.github.io/contacto
+- Proyectos: https://pineappleva.github.io/proyectos/
+- Blog: https://pineappleva.github.io/blog/
+- Comunidad: https://pineappleva.github.io/comunidad/
+- Equipo: https://pineappleva.github.io/equipo/
+- Contacto: https://pineappleva.github.io/contacto/

@@ -192,11 +192,10 @@
     return html;
   }
 
-  /* URL limpia de una entrada: /blog/<slug-de-la-carpeta>.
-     En producción la resuelve el enrutador de 404.html (fetch-swap
-     manteniendo la URL bonita); en local lo hace serve.py. */
+  /* URL limpia de una entrada: /blog/<slug-de-la-carpeta>/.
+     La sirve directamente blog/<slug>/index.html (200 real). */
   function postUrl(slug) {
-    return "/blog/" + encodeURIComponent(slug);
+    return "/blog/" + encodeURIComponent(slug) + "/";
   }
 
   /* ---------- Helpers ---------- */
@@ -269,6 +268,9 @@
         if (/^#{1,3}\s+/.test(t)) foundTitle = true;
         continue;
       }
+      /* La nota de archivo no es el resumen: se salta y se busca el
+         primer párrafo original de la entrada. */
+      if (/^>\s*\*\*Nota de actualización/.test(t)) continue;
       if (/^[-*#>|!]/.test(t) || /^(-{3,}|\*{3,})$/.test(t) || /^```/.test(t)) break;
       buf.push(t);
       if (buf.join(" ").length > 170) break;
@@ -474,40 +476,51 @@
           var date = postDate(p.file) || "";
           var mins = readingMinutes(md);
           var excerpt = extractExcerpt(md);
-          var bannerFile = p.banner || (isOptimistic ? "banner.png" : "");
+          var bannerFile = p.banner || "";
 
           var a = document.createElement("a");
           a.className = "post-card" + (idx === 0 ? " featured" : "");
           a.href = postUrl(p.slug);
           a.style.animationDelay = (idx * 90) + "ms";
 
-          var cover =
-            '<span class="post-cover ' + coverClass(p.slug) + (bannerFile ? " has-img" : "") + '" aria-hidden="true">' +
-            (bannerFile
-              ? '<img class="cov-img" src="' + escapeHtml(localDir + "/" + p.slug + "/assets/" + bannerFile) + '" alt="" loading="lazy" decoding="async">'
-              : "") +
-            '<span class="cov-no">\u2116 ' + pad2(idx + 1) + "</span>" +
-            '<span class="cov-pine">\uD83C\uDF51</span>' +
-            "</span>";
+          if (idx === 0) {
+            /* La entrada más reciente lleva imagen; el resto es una lista
+               de texto, como un índice de revista. */
+            var cover =
+              '<span class="post-cover ' + coverClass(p.slug) + (bannerFile ? " has-img" : "") + '" aria-hidden="true">' +
+              (bannerFile
+                ? '<img class="cov-img" src="' + escapeHtml(localDir + "/" + p.slug + "/assets/" + bannerFile) + '" alt="" loading="lazy" decoding="async">'
+                : "") +
+              "</span>";
 
-          var head =
-            '<span class="post-card-head">' +
-            (idx === 0 ? '<span class="pill pill-brand">\u00DAltima entrada</span>' : "") +
-            (date ? '<span class="pill">' + escapeHtml(date) + "</span>" : "") +
-            '<span class="pill">' + mins + " min</span>" +
-            "</span>";
-
-          a.innerHTML =
-            cover +
-            '<div class="post-card-body">' +
-            head +
-            "<h3>" + escapeHtml(title) + "</h3>" +
-            (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
-            '<div class="post-card-meta">' +
-            (idx === 0 ? "<span>Por Pineapple</span>" : "<span></span>") +
-            '<span class="post-card-more">Leer la entrada \u2192</span>' +
-            "</div>" +
-            "</div>";
+            a.innerHTML =
+              cover +
+              '<div class="post-card-body">' +
+              '<span class="post-card-head">' +
+              '<span class="pill pill-brand">\u00DAltima entrada</span>' +
+              (date ? '<span class="pill">' + escapeHtml(date) + "</span>" : "") +
+              '<span class="pill">' + mins + " min</span>" +
+              "</span>" +
+              "<h3>" + escapeHtml(title) + "</h3>" +
+              (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
+              '<div class="post-card-meta">' +
+              "<span>Por Pineapple</span>" +
+              '<span class="post-card-more">Leer la entrada \u2192</span>' +
+              "</div>" +
+              "</div>";
+          } else {
+            a.className = "post-card text-only";
+            a.innerHTML =
+              '<span class="post-date">' +
+              (date ? escapeHtml(date) : "") +
+              '<span class="post-date-mins">' + mins + " min de lectura</span>" +
+              "</span>" +
+              '<div class="post-card-body">' +
+              "<h3>" + escapeHtml(title) + "</h3>" +
+              (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
+              "</div>" +
+              '<span class="post-card-arrow" aria-hidden="true">\u2192</span>';
+          }
 
           listEl.appendChild(a);
         });
@@ -575,7 +588,7 @@
     var legacy = slug.match(/^\d{4}-\d{2}-\d{2}-(.+)$/);
     if (legacy) {
       slug = legacy[1];
-      if (history.replaceState) history.replaceState(null, "", "/blog/" + encodeURIComponent(slug));
+      if (history.replaceState) history.replaceState(null, "", "/blog/" + encodeURIComponent(slug) + "/");
     }
     var VALID = /^[a-z0-9][a-z0-9\-]*$/i;
 
@@ -589,11 +602,11 @@
       postEl.innerHTML =
         '<div class="notice"><h3>Esta entrada no aparece</h3>' +
         "<p>" + escapeHtml(msg) + "</p>" +
-        '<p style="margin-top:.6rem;"><a href="/blog">\u2190 Volver al blog</a></p></div>';
+        '<p style="margin-top:.6rem;"><a href="/blog/">\u2190 Volver al blog</a></p></div>';
       if (titleEl) titleEl.textContent = "Entrada no encontrada";
       if (metaEl) metaEl.setAttribute("hidden", "");
       if (bannerEl) bannerEl.setAttribute("hidden", "");
-      document.title = "Entrada no encontrada · Blog · Pineapple";
+      document.title = "Entrada no encontrada · Blog · Pineapple VA";
     }
 
     if (!VALID.test(slug)) {
@@ -616,7 +629,7 @@
         var date = postDate(post.file) || "";
         var mins = readingMinutes(md);
 
-        document.title = title + " · Blog · Pineapple";
+        document.title = title + " · Blog · Pineapple VA";
         if (titleEl) titleEl.textContent = title;
 
         /* fecha, tiempo de lectura y autor bajo el titular */
@@ -631,7 +644,7 @@
         /* ---------- meta dinámicas: canonical, description, og y JSON-LD ---------- */
         var head = document.head || document.getElementsByTagName("head")[0];
         var desc = extractExcerpt(md) || "Una entrada del blog de Pineapple.";
-        var absUrl = location.origin + "/blog/" + encodeURIComponent(post.slug);
+        var absUrl = location.origin + "/blog/" + encodeURIComponent(post.slug) + "/";
         var dateIso = (String(post.file).match(/^\d{4}-\d{2}-\d{2}/) || [""])[0];
 
         function upsertMeta(attr, key, content) {
@@ -694,7 +707,7 @@
 
         /* banner de la entrada, si tiene (o se prueba, en modo manifiesto) */
         if (bannerEl) {
-          var bFile = post.banner || (data.optimistic ? "banner.png" : "");
+          var bFile = post.banner || "";
           if (bFile) {
             bannerEl.addEventListener("error", function () { bannerEl.setAttribute("hidden", ""); });
             bannerEl.addEventListener("load", function () {

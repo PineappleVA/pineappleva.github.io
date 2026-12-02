@@ -1,14 +1,14 @@
 {
   "name": "Pineapple VA",
   "short_name": "Pineapple",
-  "description": "Webs y herramientas para colegios, hechos con 🍍 en Valladolid.",
+  "description": "Webs y herramientas para colegios, hechas en Valladolid.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#131007",
-  "theme_color": "#131007",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
   "icons": [
     {
       "src": "/assets/img/icon-192.png",
