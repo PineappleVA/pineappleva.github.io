@@ -1,9 +1,41 @@
+/* ---------- Tipografía de marca, autoalojada ---------- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/archivo-black-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============================================================
    Pineapple — hoja de estilo única
    ------------------------------------------------------------
    · Identidad de marca: fondo cálido oscuro y ámbar #f5a623.
    · Tema claro opcional (casi blanco, mismas jerarquías).
-   · Tipografía del sistema (SF Pro en Apple, Segoe en Windows),
+   · Tipografía de marca autoalojada (Space Grotesk + Archivo Black),
      titulares grandes, mucho aire y detalles finos.
    · Componentes redondeados, sombras suaves y un solo acento.
    ============================================================ */
@@ -44,11 +76,13 @@
   --maxw: 1080px;
   --header-h: 52px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
-               Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
-                  Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --f-body: var(--font-sans);
+  --f-display: var(--font-display);
+  --f-brand: var(--font-brand);
   --text-h1: clamp(2.9rem, 7.4vw, 5.6rem);
 
   --bg-elev: var(--surface);
@@ -2903,3 +2937,596 @@ html:not(.js) .dropdown-menu a { font-size: .86rem; padding: .3rem 0; }
     gap: .45rem 1.2rem;
   }
 }
+
+/* ============================================================
+   Tipografía de marca: Archivo Black para el titular de portada
+   y la firma; Space Grotesk para todo lo demás.
+   ============================================================ */
+.hero h1 {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  max-width: 20ch;
+}
+.brand span,
+.footer-brand .brand span { font-family: var(--font-brand); font-weight: 400; letter-spacing: -.01em; }
+
+/* ============================================================
+   Portada y productos — capa 2026
+   Menos adornos, una retícula clara y el tema siempre coherente.
+   ============================================================ */
+.hero { min-height: calc(100svh - var(--header-h)); padding-bottom: 1.2rem; }
+.hero::before { display: none; }
+.hero h1 { max-width: 20ch; }
+.hero .lead { max-width: 58ch; }
+
+/* Palabra que cambia: colegios / escuelas / institutos / aulas */
+.rotor {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  white-space: nowrap;
+  transition: width .55s var(--ease);
+  text-align: left;
+}
+.rotor-word { display: block; white-space: nowrap; }
+.rotor.is-js .rotor-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(.1em);
+  transition: opacity .34s ease, filter .5s var(--ease), transform .5s var(--ease);
+}
+.rotor.is-js .rotor-word.is-on { opacity: 1; filter: blur(0); transform: none; }
+.rotor-measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Cabeceras de sección */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brand-strong);
+}
+.section-head { max-width: 720px; margin-bottom: clamp(1.6rem, 3vw, 2.2rem); }
+.section-head .section-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  margin: .55rem 0 .7rem;
+}
+.section-head .section-sub { margin-bottom: 0; max-width: 56ch; }
+.section-head--row {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.section-head--row .section-title { margin-bottom: 0; }
+
+/* Productos, dos tarjetas iguales */
+.products-home { border-top: 1px solid var(--border); }
+.product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform .28s var(--ease), border-color .2s ease, box-shadow .28s var(--ease);
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+.product-art {
+  display: grid;
+  place-items: center;
+  height: 258px;
+  padding: 1.5rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: .5rem;
+  padding: 1.25rem 1.35rem 1.3rem;
+}
+.product-state {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-family: var(--font-mono);
+  font-size: .63rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.state-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: 0 0 auto; }
+.state-dot.soon { background: transparent; border: 1.5px solid var(--brand); }
+.product-title-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.product-title-row h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.product-arrow { color: var(--text-dim); font-size: 1.05rem; transition: transform .2s var(--ease), color .2s ease; }
+.product-card:hover .product-arrow { transform: translate(3px, -3px); color: var(--text); }
+.product-body > p { font-size: .95rem; line-height: 1.5; color: var(--text-dim); max-width: 46ch; }
+.product-link {
+  margin-top: auto;
+  padding-top: .7rem;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--brand-strong);
+}
+.product-card:hover .product-link { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Maqueta de Study+ */
+.pa-window {
+  width: min(100%, 370px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pa-bar {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .6rem .75rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.pa-dots { display: flex; gap: 3px; }
+.pa-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); }
+.pa-live { margin-left: auto; }
+.pa-body { padding: .75rem .85rem .9rem; }
+.pa-task {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .7rem;
+  line-height: 1.3;
+}
+.pa-task:last-of-type { border-bottom: 0; }
+.pa-task i {
+  position: relative;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+}
+.pa-task i.on { background: var(--brand); border-color: var(--brand); }
+.pa-task i.on::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 4px;
+  height: 2px;
+  border-left: 1.5px solid var(--on-brand);
+  border-bottom: 1.5px solid var(--on-brand);
+  transform: rotate(-45deg);
+}
+.pa-task span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-task em { font-style: normal; font-family: var(--font-mono); font-size: .52rem; color: var(--text-dim); }
+.pa-progress { height: 3px; margin-top: .8rem; border-radius: 2px; background: var(--border); overflow: hidden; }
+.pa-progress i { display: block; width: 66%; height: 100%; border-radius: 2px; background: var(--brand); }
+
+/* Maqueta de Better Discovery */
+.pa-gallery {
+  position: relative;
+  width: min(100%, 370px);
+  padding: .75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.pa-gallery-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .55rem;
+  font-family: var(--font-mono);
+  font-size: .52rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.pa-gallery-grid {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  grid-template-rows: repeat(3, 46px);
+  gap: .4rem;
+}
+.pa-tile { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 6px; }
+.pa-tile.t-amber { background: var(--brand); border-color: var(--brand); }
+.pa-tile.t-ink { background: var(--text); border-color: var(--text); }
+.pa-tile.t-soft { background: color-mix(in srgb, var(--text) 9%, transparent); }
+
+/* Cómo trabajamos */
+.home-principles { padding-top: 0; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.principles-grid > div { padding: 1.5rem 1.6rem; border-left: 1px solid var(--border); }
+.principles-grid > div:first-child { border-left: 0; padding-left: 0; }
+.principles-grid > div:last-child { padding-right: 0; }
+.principle-label {
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--brand-strong);
+}
+.principles-grid h3 { margin: .55rem 0 .35rem; font-size: 1.08rem; font-weight: 600; letter-spacing: -.015em; }
+.principles-grid p { font-size: .9rem; line-height: 1.5; color: var(--text-dim); max-width: 34ch; }
+
+/* Blog en portada */
+.home-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.home-post {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .28s var(--ease), border-color .2s ease, box-shadow .28s var(--ease);
+}
+.home-post:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.home-cover { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.home-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.home-post:hover .home-cover img { transform: scale(1.03); }
+.home-post-body { display: flex; flex-direction: column; flex: 1; gap: .4rem; padding: 1rem 1.1rem 1.15rem; }
+.home-date { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.home-post h3 { font-size: 1.12rem; line-height: 1.28; letter-spacing: -.02em; font-weight: 600; }
+.home-post p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.home-more { margin-top: auto; padding-top: .45rem; font-size: .78rem; font-weight: 600; color: var(--brand-strong); }
+.home-post:hover .home-more { text-decoration: underline; text-underline-offset: 3px; }
+
+/* CTA */
+.home-cta { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
+.cta-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3.5vw, 2.3rem);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.cta-panel h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.06; letter-spacing: -.035em; margin: .4rem 0 .45rem; }
+.cta-panel p { font-size: .95rem; line-height: 1.5; color: var(--text-dim); max-width: 52ch; }
+.cta-panel .btn { flex: 0 0 auto; }
+
+/* Ajustes de pantalla */
+@media (max-width: 1000px) {
+  .home-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-posts .home-post:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr .9fr; }
+  .home-posts .home-post:last-child .home-cover { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--border); }
+}
+@media (max-width: 860px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .product-art { height: 230px; }
+  .principles-grid { grid-template-columns: 1fr; }
+  .principles-grid > div { padding: 1.15rem 0; border-left: 0; border-top: 1px solid var(--border); }
+  .principles-grid > div:first-child { border-top: 0; }
+  .cta-panel { flex-direction: column; align-items: flex-start; gap: 1.3rem; }
+}
+@media (max-width: 720px) {
+  .home-posts { grid-template-columns: 1fr; }
+  .home-posts .home-post:last-child { grid-column: auto; display: flex; }
+  .home-posts .home-post:last-child .home-cover { aspect-ratio: 16 / 10; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .hero { min-height: 0; padding-top: clamp(2.5rem, 7vh, 4rem); }
+  .hero-meta { grid-template-columns: 1fr; gap: .9rem; }
+  .hero-foot { display: none; }
+  .section-head--row { align-items: flex-start; flex-direction: column; gap: .7rem; }
+  .hero h1 { font-size: clamp(2.35rem, 10.5vw, 3.2rem); }
+}
+.rotor-sizer { display: block; visibility: hidden; white-space: nowrap; }
+.rotor.is-js { min-height: 1.06em; }
+:root { --art-ink: #453a26; }
+html[data-theme="light"] { --art-ink: #1a1a17; }
+.pa-tile.t-ink { background: var(--art-ink); border-color: var(--art-ink); }
+
+/* ---------- Fichas de producto y datos ---------- */
+.status-dot::before { border-radius: 50%; }
+.status-dot.soon::before { background: transparent; border: 1.5px solid var(--brand); }
+.project-stage { box-shadow: none; background: var(--bg-soft); }
+.bd-stage {
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+}
+.bd-stage .pa-gallery { width: min(100%, 430px); padding: 1rem; }
+.bd-stage .pa-gallery-grid { grid-template-rows: repeat(3, 62px); }
+.facts-grid .fact {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1.25rem 1.5rem;
+}
+.facts-grid .fact:first-child { border-left: 0; padding-left: 0; }
+.facts-grid .fact:last-child { padding-right: 0; }
+.product-facts {
+  list-style: none;
+  display: grid;
+  gap: .3rem;
+  margin: .15rem 0 .2rem;
+}
+.product-facts li {
+  position: relative;
+  padding-left: .9rem;
+  font-size: .86rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+.product-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--brand-strong);
+}
+@media (max-width: 760px) {
+  .facts-grid { grid-template-columns: 1fr 1fr; }
+  .facts-grid .fact { padding: 1rem; }
+  .facts-grid .fact:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .facts-grid .fact:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .bd-stage { min-height: 330px; }
+  .bd-stage .pa-gallery-grid { grid-template-rows: repeat(3, 44px); }
+}
+
+/* ============================================================
+   Blog — una retícula uniforme, todas las entradas con portada
+   ============================================================ */
+.md-toolbar { border-bottom: 1px solid var(--border); padding-bottom: .9rem; margin-bottom: 1.4rem; }
+.md-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  border-top: 0;
+}
+.md-list .post-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: cardIn .5s var(--ease) backwards;
+  transition: transform .28s var(--ease), border-color .2s ease, box-shadow .28s var(--ease);
+}
+.md-list .post-card:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.md-list .post-cover {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: 0;
+  display: block;
+}
+.md-list .post-cover.has-img::after { display: none; }
+.md-list .cov-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.md-list .post-card-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.1rem 1.2rem 1.2rem; }
+.md-list .post-card-head { display: flex; align-items: center; gap: .5rem; color: var(--text-dim); }
+.md-list .post-card-head .pill {
+  border: 0;
+  padding: 0;
+  font-size: .63rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.md-list .post-card-head .pill + .pill::before { content: "·"; margin-right: .35rem; }
+.md-list .post-card h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.25; letter-spacing: -.025em; }
+.md-list .post-card p { font-size: .9rem; line-height: 1.5; color: var(--text-dim); }
+.md-list .post-card-more { margin-top: auto; padding-top: .55rem; font-size: .8rem; font-weight: 600; }
+.md-list .post-card:hover .post-card-more { text-decoration: underline; text-underline-offset: 3px; }
+.skel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 760px) {
+  .md-list, .skel-grid { grid-template-columns: 1fr; }
+}
+.md-list .cov-img { border-radius: 0; }
+.blog-section { padding-top: 1.5rem; }
+.blog-hero { padding-bottom: 2rem; }
+
+/* Entrada: titular, portada y texto comparten el mismo borde izquierdo. */
+.post-hero .wrap,
+.post-section .wrap { max-width: 900px; }
+.post-section { padding-top: 1.8rem; }
+.post-section .md-post { margin-left: 0; margin-right: 0; }
+.post-section .post-actions,
+.post-section .post-pager { max-width: 720px; margin-left: 0; }
+
+/* Pie: estado del producto y fecha, sin romper la línea en móvil. */
+.footer-tag { position: relative; padding-left: .8rem; white-space: nowrap; }
+.footer-tag::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .52em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+@media (max-width: 600px) {
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
+
+/* La Y del comunicado se compone con la tipografía de marca, no con un glifo matemático. */
+.post-y .post-hero h1::first-letter,
+.post-card[data-slug="adios-a-y"] h3::first-letter {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+.post-cover.has-img { background: var(--bg-soft); }
+
+/* Entrada: el texto empieza donde acaba la portada. */
+.post-hero { padding-bottom: 0; }
+.post-section { padding-top: 1.2rem; }
+.blog-hero, .post-hero { padding-top: clamp(2rem, 4vh, 2.6rem); }
+.blog-hero h1 {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  letter-spacing: -.035em;
+}
+.post-pager { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.post-pager .pager-card:only-of-type { text-align: left; }
+
+/* En oscuro, las portadas cálidas bajan de luz para no romper el tema. */
+html[data-theme="dark"] .cov-img,
+html[data-theme="dark"] .post-banner {
+  filter: brightness(.72) sepia(.28) saturate(.95) contrast(1.02);
+}
+
+/* La portada conserva su proporción original: nunca se recorta a 420 px. */
+.post-banner { height: auto; max-height: none; }
+
+/* Firma Study+ dentro de la maqueta: tipografía de marca, sin azul ajeno. */
+.study-lockup span {
+  font-family: var(--font-brand);
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.study-lockup i { font-style: normal; color: var(--brand); }
+.bd-stage { min-height: 480px; }
+@media (max-width: 760px) {
+  .bd-stage { min-height: 420px; }
+}
+@media (max-width: 520px) {
+  .hero-center .hero-actions { max-width: none; }
+}
+
+/* Las páginas interiores empiezan a la misma altura que el blog. */
+.page-hero { padding-top: clamp(2rem, 4vh, 2.6rem); }
+/* Las dos maquetas de producto arrancan a la misma altura. */
+.product-art { align-items: start; }
+
+/* Pantallas muy estrechas: el titular no deja «para» solo. */
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2.18rem; }
+  .md-hint { display: none; }
+}
+.hero-meta dt { white-space: nowrap; }
+@media (max-width: 360px) {
+  .hero-meta dt { font-size: .64rem; letter-spacing: .04em; }
+  .hero-meta dd { font-size: .9rem; }
+}
+.md-list .post-card-body { flex: 1; }
+
+/* Tarjetas secundarias con el mismo radio que las fichas de producto. */
+.project-nav a, .team-row { border-radius: 18px; }
+.page-hero { padding-bottom: 1rem; }
+
+/* Los títulos de página usan la misma voz que la portada. */
+.page-hero h1 {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.03em;
+}
+.main-nav a:focus-visible, .main-nav .drop-btn:focus-visible { border-radius: 10px; }
+
+/* Etiquetas de página y metadatos: el mismo idioma en todo el sitio. */
+.page-hero .kicker,
+.blog-hero .kicker,
+.post-hero .kicker {
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brand-strong);
+}
+.post-hero-meta .pill {
+  font-family: var(--font-mono);
+  font-size: .63rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.page-hero h1 { text-wrap: normal; }
+@media (max-width: 360px) { .page-hero h1 { font-size: 2.2rem; } }
+
+/* 404: la misma voz de marca, sin un número gris de plantilla. */
+.error-hero .big {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: clamp(5.5rem, 15vw, 9rem);
+  letter-spacing: -.04em;
+  color: var(--text);
+}
+.error-hero .big span::after { content: "."; color: var(--brand); }
+.error-hero .big span::after { font-size: .32em; vertical-align: .12em; margin-left: .04em; }
+html:not(.js) .md-list { display: block; }
+html:not(.js) .md-list noscript { display: block; }
+
+/* Los bloques de datos no dejan un vacío de página entre medias. */
+.project-facts-strip + .section { padding-top: clamp(2rem, 4vw, 2.8rem); }
+.products-home { padding-top: clamp(2rem, 4vw, 2.8rem); }
+.error-hero .big span::after { content: none; }

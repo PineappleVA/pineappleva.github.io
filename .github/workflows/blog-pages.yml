@@ -5,7 +5,7 @@
 # Este workflow genera copias indexables:
 #   · blog/<slug>/index.html para cada entrada (sin el noindex).
 #   · proyectos/, comunidad/, equipo/, contacto/ y blog/index.html
-#     para las páginas principales.
+#     para las páginas principales, con cabecera y pie sincronizados.
 # Así la URL limpia responde 200 y el sitemap no da errores.
 #
 # Se dispara cuando cambian las entradas o las páginas, y se commitea
@@ -25,7 +25,7 @@ on:
       - "contacto.html"
       - "blog.html"
       - "scripts/build_blog_pages.py"
-      - "scripts/build_project_pages.py"
+      - "scripts/sync_pages.py"
   workflow_dispatch:
 
 permissions:
@@ -42,13 +42,8 @@ jobs:
           set -e
           # una página por entrada, con el artículo y sus metadatos en el HTML
           python3 scripts/build_blog_pages.py
-          # una ficha completa por proyecto
-          python3 scripts/build_project_pages.py
-          # páginas principales: también deben responder 200
-          for page in proyectos comunidad equipo contacto blog; do
-            mkdir -p "$page"
-            cp "$page.html" "$page/index.html"
-          done
+          # cabecera, pie, tema y copias limpias de las páginas principales
+          python3 scripts/sync_pages.py
 
       - name: Commit (sin re-disparar el workflow)
         run: |

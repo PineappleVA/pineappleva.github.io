@@ -2,7 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /entrada.html
-Disallow: /proyectos/better-discovery/
 
 # Explícito para los crawlers de IA (por claridad; ya están cubiertos arriba)
 User-agent: GPTBot

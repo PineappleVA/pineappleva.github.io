@@ -7,37 +7,52 @@
       "banner_alt": "Una burbuja de conversación de papel negro, doblada y cerrada, sobre papel crema; a su lado queda un pequeño cuadrado ámbar.",
       "banner_w": 1600,
       "banner_h": 873,
-      "description": "Ocho meses después, 𝕐 cierra. Qué pasa con el proyecto, qué aprendimos y por qué volvemos a las herramientas para clase."
+      "description": "Ocho meses después, Y cierra. Qué pasa con el proyecto, qué aprendimos y por qué volvemos a las herramientas para clase."
     },
     {
       "slug": "pineapple-games-en-pausa",
       "file": "2026-11-11.md",
-      "banner": "",
-      "description": "Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha."
+      "banner": "banner.jpg",
+      "description": "Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha.",
+      "banner_alt": "Un mando de juegos de papel negro sobre fondo crema, con dos barras de pausa ámbar al lado.",
+      "banner_w": 1376,
+      "banner_h": 768
     },
     {
       "slug": "de-school-utilities-a-study-plus",
       "file": "2026-10-04.md",
-      "banner": "",
-      "description": "School Utilities pasa a llamarse Study+. El cambio de nombre, lo que pasó con las utilidades y por qué ahora es una web de estudio."
+      "banner": "banner.jpg",
+      "description": "School Utilities pasa a llamarse Study+. El cambio de nombre, lo que pasó con las utilidades y por qué ahora es una web de estudio.",
+      "banner_alt": "Una caja de herramientas de papel negro y una pila de cuadernos, separados por un signo más ámbar.",
+      "banner_w": 1376,
+      "banner_h": 768
     },
     {
       "slug": "septiembre-ya-esta-aqui",
       "file": "2026-09-15.md",
-      "banner": "",
-      "description": "El repaso del curso: Study+, la web nueva y los proyectos que seguían en marcha al empezar septiembre."
+      "banner": "banner.jpg",
+      "description": "El repaso del curso: Study+, la web nueva y los proyectos que seguían en marcha al empezar septiembre.",
+      "banner_alt": "Una mochila de papel negro vista desde arriba y un sol ámbar sobre fondo crema.",
+      "banner_w": 1376,
+      "banner_h": 768
     },
     {
       "slug": "que-estamos-haciendo",
       "file": "2026-09-12.md",
-      "banner": "",
-      "description": "En qué andábamos al empezar el otoño: Study+, la web nueva y lo que quedaba por hacer en Pineapple."
+      "banner": "banner.jpg",
+      "description": "En qué andábamos al empezar el otoño: Study+, la web nueva y lo que quedaba por hacer en Pineapple.",
+      "banner_alt": "Una mesa de trabajo de papel negro con herramientas, recortes y una regla ámbar.",
+      "banner_w": 1376,
+      "banner_h": 768
     },
     {
       "slug": "ya-tenemos-web-nueva",
       "file": "2026-09-12.md",
-      "banner": "",
-      "description": "La web nueva de Pineapple: qué cambia, cómo está hecha y por qué el blog y los proyectos viven ahora aquí."
+      "banner": "banner.jpg",
+      "description": "La web nueva de Pineapple: qué cambia, cómo está hecha y por qué el blog y los proyectos viven ahora aquí.",
+      "banner_alt": "Una ventana de navegador de papel negro con bloques en blanco y un cursor ámbar.",
+      "banner_w": 1376,
+      "banner_h": 768
     }
   ]
 }

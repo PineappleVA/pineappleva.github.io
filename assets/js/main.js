@@ -350,4 +350,55 @@
       }
     });
   }
+
+  /* ---------- Palabra que cambia en la portada ---------- */
+  var rotor = document.querySelector('[data-rotor]');
+  if (rotor) {
+    var words = String(rotor.getAttribute('data-rotor') || '').split('|').filter(Boolean);
+    var first = rotor.querySelector('.rotor-word');
+    if (words.length > 1 && first) {
+      var sr = document.getElementById('rotorSr');
+      var sizer = document.createElement('span');
+      sizer.className = 'rotor-sizer';
+      sizer.setAttribute('aria-hidden', 'true');
+      sizer.textContent = first.textContent;
+      rotor.insertBefore(sizer, first);
+
+      words.forEach(function (word) {
+        if (rotor.querySelector('.rotor-word[data-word="' + word + '"]')) return;
+        var span = document.createElement('span');
+        span.className = 'rotor-word';
+        span.setAttribute('data-word', word);
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = word;
+        rotor.appendChild(span);
+      });
+
+      var all = Array.prototype.slice.call(rotor.querySelectorAll('.rotor-word'));
+      all.forEach(function (w) { w.setAttribute('aria-hidden', 'true'); });
+      var active = 0;
+
+      function setWidth(word) {
+        sizer.textContent = word;
+        rotor.style.width = sizer.getBoundingClientRect().width + 'px';
+      }
+      setWidth(all[0].textContent);
+      rotor.classList.add('is-js');
+
+      function refresh() { setWidth(all[active].textContent); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+      window.addEventListener('resize', refresh);
+
+      if (!reduceMotion) {
+        setInterval(function () {
+          all[active].classList.remove('is-on');
+          active = (active + 1) % all.length;
+          setWidth(all[active].textContent);
+          all[active].classList.add('is-on');
+          if (sr) sr.textContent = all[active].textContent;
+        }, 3600);
+      }
+    }
+  }
+
 })();

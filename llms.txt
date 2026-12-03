@@ -1,25 +1,23 @@
 # Pineapple VA
 
 > Pineapple VA es un equipo pequeño de Valladolid (España) que hace webs
-> y herramientas para colegios. Su producto es Study+, la web de estudio
-> del Safa-Grial. Todo en español.
+> y herramientas para colegios. Study+ se usa a diario en el Safa-Grial;
+> Better Discovery está en preparación. Todo en español.
 
 Pineapple VA (también "Pineapple" o "PineappleVA") empezó haciendo
 utilidades para el Safa-Grial. School Utilities se convirtió en Study+,
 la web que se usa a diario en ese centro.
 
-## Proyecto
+## Productos
 
 - **Study+** (antes School Utilities) — organización del día a día en clase:
   calendario de exámenes, apuntes, tareas y utilidades como temporizadores
   y contadores. Gratis, en español y de momento solo para el Safa-Grial.
+  En marcha.
   https://pineappleva.github.io/proyectos/study-plus/
 
-## Exploraciones
-
-- **Better Discovery** — idea aparcada: una galería para compartir
-  creaciones HTML. No es un producto terminado ni tiene fecha. Su página
-  es `noindex` a propósito.
+- **Better Discovery** — galería para publicar y descubrir creaciones HTML
+  sin enviar archivos. En preparación; todavía sin fecha de lanzamiento.
   https://pineappleva.github.io/proyectos/better-discovery/
 
 ## Datos

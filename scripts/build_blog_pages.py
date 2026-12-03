@@ -239,6 +239,8 @@ def main():
         url = f"{BASE}/blog/{slug}/"
         date = filename[:10]
         html = template
+        if slug == "adios-a-y":
+            html = replace_once(html, "<body>", '<body class="post-y">')
         html = replace_once(html, "  <meta name=\"robots\" content=\"noindex\">\n", "  <meta name=\"robots\" content=\"index, follow, max-image-preview:large\">\n")
         html = replace_once(html, "<title>Entrada · Blog · Pineapple VA</title>", f"<title>{escape(title)} · Blog · Pineapple VA</title>")
         html = replace_once(html, '<meta name="description" content="Una entrada del blog de Pineapple.">', f'<meta name="description" content="{escape(desc, quote=True)}">')

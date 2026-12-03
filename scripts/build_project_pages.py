@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Genera las páginas individuales de proyectos.
+"""OBSOLETO: no ejecutar.
 
-Son HTML estático: GitHub Pages devuelve 200 y el contenido no depende
-de JavaScript. Los datos de cada proyecto viven en PROJECTS.
-
-    python3 scripts/build_project_pages.py
+Las fichas de /proyectos/study-plus/ y /proyectos/better-discovery/ se
+mantienen a mano; este generador conserva la plantilla antigua y las
+sobrescribiría con el diseño anterior. Se deja solo como referencia.
 """
 from html import escape
 from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261202j"
+VERSION = "20261202l"
 
 HEADER = """<!DOCTYPE html>
 <html lang="es">

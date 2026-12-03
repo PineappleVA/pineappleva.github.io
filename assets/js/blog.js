@@ -479,48 +479,29 @@
           var bannerFile = p.banner || "";
 
           var a = document.createElement("a");
-          a.className = "post-card" + (idx === 0 ? " featured" : "");
+          a.className = "post-card";
+          a.dataset.slug = p.slug;
           a.href = postUrl(p.slug);
-          a.style.animationDelay = (idx * 90) + "ms";
+          a.style.animationDelay = (idx * 60) + "ms";
 
-          if (idx === 0) {
-            /* La entrada más reciente lleva imagen; el resto es una lista
-               de texto, como un índice de revista. */
-            var cover =
-              '<span class="post-cover ' + coverClass(p.slug) + (bannerFile ? " has-img" : "") + '" aria-hidden="true">' +
-              (bannerFile
-                ? '<img class="cov-img" src="' + escapeHtml(localDir + "/" + p.slug + "/assets/" + bannerFile) + '" alt="" loading="lazy" decoding="async">'
-                : "") +
-              "</span>";
+          var cover =
+            '<span class="post-cover ' + coverClass(p.slug) + (bannerFile ? " has-img" : "") + '" aria-hidden="true">' +
+            (bannerFile
+              ? '<img class="cov-img" src="' + escapeHtml(localDir + "/" + p.slug + "/assets/" + bannerFile) + '" alt="" loading="lazy" decoding="async">'
+              : "") +
+            "</span>";
 
-            a.innerHTML =
-              cover +
-              '<div class="post-card-body">' +
-              '<span class="post-card-head">' +
-              '<span class="pill pill-brand">\u00DAltima entrada</span>' +
-              (date ? '<span class="pill">' + escapeHtml(date) + "</span>" : "") +
-              '<span class="pill">' + mins + " min</span>" +
-              "</span>" +
-              "<h3>" + escapeHtml(title) + "</h3>" +
-              (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
-              '<div class="post-card-meta">' +
-              "<span>Por Pineapple</span>" +
-              '<span class="post-card-more">Leer la entrada \u2192</span>' +
-              "</div>" +
-              "</div>";
-          } else {
-            a.className = "post-card text-only";
-            a.innerHTML =
-              '<span class="post-date">' +
-              (date ? escapeHtml(date) : "") +
-              '<span class="post-date-mins">' + mins + " min de lectura</span>" +
-              "</span>" +
-              '<div class="post-card-body">' +
-              "<h3>" + escapeHtml(title) + "</h3>" +
-              (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
-              "</div>" +
-              '<span class="post-card-arrow" aria-hidden="true">\u2192</span>';
-          }
+          a.innerHTML =
+            cover +
+            '<div class="post-card-body">' +
+            '<span class="post-card-head">' +
+            (date ? '<span class="pill">' + escapeHtml(date) + "</span>" : "") +
+            '<span class="pill">' + mins + " min</span>" +
+            "</span>" +
+            "<h3>" + escapeHtml(title) + "</h3>" +
+            (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
+            '<span class="post-card-more">Leer la entrada \u2192</span>' +
+            "</div>";
 
           listEl.appendChild(a);
         });

@@ -9,11 +9,11 @@ Sitio estático multipágina (HTML + CSS + JS, sin frameworks) publicado en
 
 | Página | Contenido |
 | --- | --- |
-| `index.html` | Portada: Study+, origen y últimas entradas |
-| `proyectos.html` | Study+ y las explorazioni aparcadas |
-| `proyectos/study-plus/` | Study+: organización del día a día en el Safa-Grial |
-| `proyectos/better-discovery/` | Exploración aparcada (noindex): qué probamos y qué aprendimos |
-| `blog.html` | Índice del blog |
+| `index.html` | Portada: los dos productos, principios y últimas entradas |
+| `proyectos.html` | Study+ y Better Discovery, con el mismo peso |
+| `proyectos/study-plus/` | Study+: en marcha en el Safa-Grial |
+| `proyectos/better-discovery/` | Better Discovery: próximamente, sin fecha |
+| `blog.html` | Índice del blog, con portada en todas las entradas |
 | `entrada.html` → `blog/<slug>/` | Página individual de cada entrada |
 | `comunidad.html` | Origen y vías de participación |
 | `equipo.html` | Jaime, David y formulario para colaborar |
@@ -32,21 +32,21 @@ blog/posts/
   posts.json
   adios-a-y/
     2026-12-02.md
-  septiembre-ya-esta-aqui/
-    2026-09-15.md
-    assets/banner.png
+    assets/banner.jpg
 ```
 
 - `posts.json` es el manifiesto que usa la vista previa local y el respaldo si
-  la API de GitHub falla. Hay que añadir cada entrada nueva.
+  la API de GitHub falla. Guarda `banner`, `banner_alt` y dimensiones.
 - `assets/js/blog.js` obtiene el índice (árbol de GitHub en producción,
   manifiesto en local), descarga el Markdown y lo renderiza con un subconjunto
   seguro: primero escapa el HTML y después convierte títulos, listas, citas,
   código, enlaces e imágenes.
 - Las imágenes relativas se resuelven dentro de la carpeta de la entrada. Si
-  hay `assets/banner.*`, se usa como portada.
-- Las tarjetas del índice no llevan iconos repetidos: solo número de edición,
-  fecha, tiempo de lectura y extracto.
+  hay `assets/banner.*`, se usa como portada de la tarjeta y del hero.
+- El índice es una retícula uniforme de dos columnas: **todas** las entradas
+  llevan imagen, fecha, tiempo de lectura y extracto. En móvil pasa a una.
+- La letra Y del comunicado de cierre se escribe con el glifo doble de la
+  tipografía original; es deliberado.
 
 ### Páginas estáticas y URLs limpias
 
@@ -56,7 +56,7 @@ plantilla. Por eso se generan archivos reales:
 ```bash
 python3 scripts/build_blog_pages.py     # blog/<slug>/index.html
 python3 scripts/build_project_pages.py  # proyectos/<slug>/index.html
-python3 scripts/sync_pages.py           # páginas principales y copias limpias
+python3 scripts/sync_pages.py           # cabecera, pie, tema y copias limpias
 ```
 
 `build_blog_pages.py` incrusta el artículo y sus metadatos en el HTML, de modo
@@ -73,21 +73,28 @@ push a `main` que toque entradas o páginas, y commitea el resultado con
 
 - **Marca Pineapple**: fondo cálido oscuro (`#131007`) y ámbar (`#f5a623`).
   El tema claro usa un blanco roto (`#fbfbfa`) con el mismo ámbar como relleno
-  y un ámbar tostado (`#8a5a00`) para texto pequeño, que sí pasa contraste.
-- **Tipografía del sistema** (`-apple-system`, `SF Pro`, `Segoe UI`): cero
-  peticiones a Google Fonts, carga inmediata y aspecto nativo en cada sistema.
+  y un ámbar tostado (`#a35f00`) para texto pequeño, que pasa contraste AA.
+- **Tipografía autoalojada** en `assets/fonts/`: **Space Grotesk** (300–700)
+  para el texto y **Archivo Black** (400) para la firma y el titular de
+  portada. Sin peticiones a Google Fonts; las dos fuentes se precargan.
 - **Jerarquía tipo producto**: titular grande y centrado en la portada, mucho
-  aire, filetes finos, tarjetas de 20–26 px y botones en píldora. La cabecera
+  aire, filetes finos, tarjetas de 16–18 px y botones en píldora. La cabecera
   es de cristal (`backdrop-filter`) y se vuelve opaca en móvil.
+- **Productos**: las dos fichas comparten estructura, altura y jerarquía.
+  Study+ lleva el estado «En marcha en el Safa-Grial»; Better Discovery,
+  «Próximamente». Ninguna se presenta como nota al margen.
 - **Componentes**: listas editoriales, fichas de datos, formularios grandes,
   acordeones nativos y un único acento. El ámbar nunca se usa como texto
   pequeño sobre blanco.
 - **Tema**: sigue `prefers-color-scheme`; el botón guarda la elección en
-  `localStorage['pa-theme']`. Todos los colores viven en variables CSS.
-- **Movimiento**: aparición corta al hacer scroll y transiciones de 150–250 ms.
-  Todo se desactiva con `prefers-reduced-motion`.
+  `localStorage['pa-theme']`. Todos los colores viven en variables CSS; las
+  ilustraciones y los rótulos cambian con el tema, sin mezclar superficies.
+- **Movimiento**: aparición corta al hacer scroll, transiciones de 150–250 ms
+  y la palabra del titular (`colegios / escuelas / institutos / aulas`), que
+  cambia con desenfoque. Todo se desactiva con `prefers-reduced-motion`.
 - **Sin JavaScript**: la navegación se muestra en línea, los esqueletos del
-  blog se ocultan y las entradas siguen siendo HTML estático.
+  blog se ocultan, la palabra del titular se queda en «colegios» y las
+  entradas siguen siendo HTML estático.
 
 ## SEO y accesibilidad
 
@@ -95,28 +102,27 @@ push a `main` que toque entradas o páginas, y commitea el resultado con
   imagen 1200×630 (`assets/img/og-pineapple.png`) en todas las páginas.
 - JSON-LD: `Organization` + `WebSite` en la portada, `BlogPosting` +
   `BreadcrumbList` en cada entrada, `Blog`, `CollectionPage`, `AboutPage`,
-  `ContactPage` + `FAQPage` y `WebApplication` en Study+.
-- `sitemap.xml` con fechas reales, `robots.txt` con el sitemap y
-  `blog/feed.xml` (RSS) generado por `build_blog_pages.py`.
-- Better Discovery y `entrada.html` llevan `noindex`; no están en el sitemap.
+  `ContactPage` + `FAQPage`, `WebApplication` en Study+ y
+  `SoftwareApplication` en Better Discovery.
+- `sitemap.xml` con las dos fichas de producto y fechas reales; `robots.txt`
+  solo excluye la plantilla `entrada.html`.
 - Accesibilidad: enlace de salto, foco visible, contraste comprobado en ambos
   temas, formularios con `label`, aviso `role="status"`, menú con foco
   atrapado, `aria-expanded`, cierre con Escape, jerarquía de encabezados sin
   saltos y enlaces externos anunciados al lector de pantalla.
 
 ## Contenido
-## Contenido
 
-- Study+ es el único proyecto que se presenta como activo y disponible
-  **solo en el Safa-Grial**.
-- Better Discovery se cuenta como exploración aparcada: aparece al final de
-  `/proyectos/` y en el pie, nunca como protagonista.
-- El comunicado de cierre de 𝕐 está en el blog: `blog/posts/adios-a-y/`.
-  𝕐 no forma parte del índice de proyectos.
+- Study+ está en marcha y solo se usa en el Safa-Grial.
+- Better Discovery es un producto en preparación: aparece en la portada, en
+  `/proyectos/`, en el pie y en el sitemap, con el estado «Próximamente» y sin
+  fecha inventada.
+- El comunicado de cierre de Y está en el blog: `blog/posts/adios-a-y/`.
+  Y no forma parte del índice de productos.
 - Las entradas antiguas conservan su texto original, con una nota de
-  actualización al principio. Las que no tratan sobre 𝕐 no la mencionan.
-- No hay secciones de relleno ni proyectos presentados como activos cuando ya
-  terminaron.
+  actualización al principio. Las que no tratan sobre Y no la mencionan.
+- Las páginas se revisan con fecha visible en el pie: última actualización,
+  2 de diciembre de 2026.
 
 ## Probar en local
 
