@@ -1,6 +1,7 @@
 # Rastreadores de buscadores y de motores de respuestas con IA: bienvenidos.
 User-agent: *
 Allow: /
+Disallow: /entrada.html
 
 # Explícito para los crawlers de IA (por claridad; ya están cubiertos arriba)
 User-agent: GPTBot

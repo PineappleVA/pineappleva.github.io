@@ -14,52 +14,30 @@
 
    CÓMO FUNCIONA POR DENTRO
    ------------------------
-   1. Listado: en pineappleva.github.io, UNA llamada a la API de GitHub
-      (git/trees con recursive=1) devuelve el árbol completo del repo;
-      de ahí salen las carpetas de blog/posts/, el .md de cada una (por
-      su fecha) y si tiene assets/banner.*. El resultado se guarda en
-      localStorage para mostrarlo al instante y, si han pasado cinco
-      minutos desde la última consulta, se revalida en segundo plano.
-      Si la API falla, se conserva la caché;
-      sin caché, se lee el manifiesto blog/posts/posts.json (acepta el
-      formato nuevo y el antiguo).
-      Fuera del sitio real (local, vistas previa) el listado se lee
-      siempre del manifiesto: el árbol de main no coincide con lo que
-      sirve el servidor.
-   2. Descarga del .md: primero del propio sitio (GitHub Pages sirve
-      los archivos tal cual) y, si falla, de raw.githubusercontent.
+   1. scripts/build_blog_pages.py usa posts.json y el Markdown para
+      generar el índice y cada artículo como HTML completo; las rutas
+      normales no dependen de JavaScript ni consultan servicios externos.
+   2. entrada.html?p=<slug> conserva un renderizador de respaldo. Lee el
+      manifiesto local y solo recurre a raw.githubusercontent.com si falta
+      el Markdown en el servidor.
    3. Orden: descendente por la fecha del nombre del .md.
    4. Render: mini-Markdown propio y seguro; primero se escapa TODO
       el HTML (& < > ") y después se convierte el subconjunto:
       #..####, listas - y 1., citas >, ```código```, ---,
       **negritas**, *cursivas*, `código`, [enlaces](url) e imágenes.
-      Novedades: las rutas relativas del .md (assets/…) se resuelven
-      a la carpeta de la entrada, las imágenes sueltas con alt se
-      convierten en <figure> con pie de foto y los h2–h4 reciben id
-      para poder enlazarlos (#ancla).
-   5. Portadas: si la entrada tiene assets/banner.*, la tarjeta del
-      índice y el hero de la entrada lo enseñan; si no existe (o si
-      falla la carga), se queda la portada de degradado de siempre.
-   6. Dos modos según la página:
-      · /blog (.md-list) → tarjetas-resumen que enlazan a la URL
-        limpia /blog/<slug>
-      · entrada.html (#mdPost) → la entrada completa. Se llega con la
-        URL limpia /blog/<slug> (enrutador de 404.html o serve.py en
-        local) o con entrada.html?p=<slug>. Las URL antiguas con la
-        fecha delante (/blog/2026-09-15-slug) se redirigen solas a
-        la limpia.
+      Las rutas relativas (assets/…) se resuelven dentro de la entrada,
+      las imágenes sueltas con alt se convierten en <figure> y los h2–h4
+      reciben id para poder enlazarlos (#ancla).
+   5. Portadas: las imágenes tienen dimensiones explícitas, carga diferida
+      en tarjetas y un degradado de respaldo si falta una portada.
+   6. Las URL limpias /blog/<slug>/ sirven HTML estático directo; 404.html
+      y serve.py mantienen el respaldo de rutas antiguas.
    ============================================================ */
 (function () {
   "use strict";
 
-  var ORG = "PineappleVA";
-  var REPO = "pineappleva.github.io";
-  var BRANCH = "main";
   var POSTS_PATH = "blog/posts";
-  var RAW_BASE = "https://raw.githubusercontent.com/" + ORG + "/" + REPO + "/" + BRANCH + "/";
-  var TREE_API = "https://api.github.com/repos/" + ORG + "/" + REPO + "/git/trees/" + BRANCH + "?recursive=1";
-  var TREE_CACHE_KEY = "pa-blog-tree-v2";
-  var TREE_REVALIDATE_TTL = 5 * 60e3; /* como máximo, una consulta cada cinco minutos */
+  var RAW_BASE = "https://raw.githubusercontent.com/PineappleVA/pineappleva.github.io/main/";
 
   /* ---------- Mini-renderizador Markdown (subconjunto seguro) ---------- */
 
@@ -192,11 +170,10 @@
     return html;
   }
 
-  /* URL limpia de una entrada: /blog/<slug-de-la-carpeta>.
-     En producción la resuelve el enrutador de 404.html (fetch-swap
-     manteniendo la URL bonita); en local lo hace serve.py. */
+  /* URL limpia de una entrada: /blog/<slug-de-la-carpeta>/.
+     La sirve directamente blog/<slug>/index.html (200 real). */
   function postUrl(slug) {
-    return "/blog/" + encodeURIComponent(slug);
+    return "/blog/" + encodeURIComponent(slug) + "/";
   }
 
   /* ---------- Helpers ---------- */
@@ -269,6 +246,9 @@
         if (/^#{1,3}\s+/.test(t)) foundTitle = true;
         continue;
       }
+      /* La nota de archivo no es el resumen: se salta y se busca el
+         primer párrafo original de la entrada. */
+      if (/^>\s*\*\*Nota de actualización/.test(t)) continue;
       if (/^[-*#>|!]/.test(t) || /^(-{3,}|\*{3,})$/.test(t) || /^```/.test(t)) break;
       buf.push(t);
       if (buf.join(" ").length > 170) break;
@@ -284,166 +264,73 @@
     return (sp > 90 ? cut.slice(0, sp) : cut).replace(/[,;:.—-]+$/, "") + "…";
   }
 
-  /* ---------- Listado de entradas ----------
-     Cada entrada = una carpeta de blog/posts con un .md cuyo nombre
-     empieza por la fecha. Devuelve {posts, optimistic} ordenadas de
-     la más reciente a la más antigua. "optimistic" = no sabemos si
-     hay banner (modo manifiesto) y se prueba con assets/banner.png. */
-
+  /* ---------- Listado local, generado junto con las páginas ----------
+     La web estática usa posts.json como manifiesto. Las páginas normales
+     ya están renderizadas; este camino solo atiende a entrada.html?p=... y
+     conserva una alternativa por si el navegador carga una plantilla vieja. */
   function sortPosts(posts) {
     posts.sort(function (a, b) {
-      if (a.file !== b.file) return a.file < b.file ? 1 : -1; /* fecha desc */
+      if (a.file !== b.file) return a.file < b.file ? 1 : -1;
       return a.slug < b.slug ? 1 : -1;
     });
     return posts;
   }
 
-  function readTreeCache() {
-    try {
-      var raw = localStorage.getItem(TREE_CACHE_KEY);
-      if (!raw) return null;
-      var data = JSON.parse(raw);
-      if (!data || typeof data.t !== "number" || !isFinite(data.t)) return null;
-      if (!Array.isArray(data.posts) || !data.posts.length) return null;
-      return {
-        t: data.t,
-        /* Cachés anteriores solo guardaban t: sigue contando como última consulta. */
-        checkedAt: typeof data.checkedAt === "number" && isFinite(data.checkedAt) ? data.checkedAt : data.t,
-        posts: data.posts
-      };
-    } catch (e) { return null; }
-  }
-  function writeTreeCache(posts) {
-    var now = Date.now();
-    try { localStorage.setItem(TREE_CACHE_KEY, JSON.stringify({ t: now, checkedAt: now, posts: posts })); } catch (e) {}
-  }
-  function markTreeCacheChecked(cache) {
-    cache.checkedAt = Date.now();
-    try {
-      localStorage.setItem(TREE_CACHE_KEY, JSON.stringify({ t: cache.t, checkedAt: cache.checkedAt, posts: cache.posts }));
-    } catch (e) {}
-  }
-  function samePostList(a, b) {
-    if (a.length !== b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i].slug !== b[i].slug || a[i].file !== b[i].file || (a[i].banner || "") !== (b[i].banner || "")) return false;
-    }
-    return true;
-  }
-
-  /* una sola llamada: el árbol completo del repo. no-cache pide al navegador
-     revalidar su respuesta HTTP (y reutilizarla si el servidor responde 304). */
-  function viaTrees() {
-    return fetch(TREE_API, { headers: { Accept: "application/vnd.github+json" }, cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (tree) {
-        var entries = (tree && Array.isArray(tree.tree)) ? tree.tree : [];
-        var mdRe = new RegExp("^" + POSTS_PATH + "/([^/]+)/(\\d{4}-\\d{2}-\\d{2}(?:-[a-z0-9\\-]+)?)\\.md$", "i");
-        var bnRe = new RegExp("^" + POSTS_PATH + "/([^/]+)/assets/(banner\\.(?:png|jpe?g|webp|gif|svg))$", "i");
-        var posts = {}, banners = {};
-        entries.forEach(function (it) {
-          var p = String((it && it.path) || ""), m;
-          if ((m = p.match(mdRe))) {
-            /* si una carpeta tuviera varios .md, manda el más reciente */
-            if (!posts[m[1]] || posts[m[1]].file < m[2] + ".md") {
-              posts[m[1]] = { slug: m[1], file: m[2] + ".md", banner: "" };
-            }
-          } else if ((m = p.match(bnRe))) {
-            banners[m[1]] = m[2];
-          }
-        });
-        var list = [];
-        Object.keys(posts).forEach(function (slug) {
-          posts[slug].banner = banners[slug] || "";
-          list.push(posts[slug]);
-        });
-        if (!list.length) throw new Error("sin entradas en el árbol");
-        sortPosts(list);
-        writeTreeCache(list);
-        return list;
-      });
-  }
-
-  /* manifiesto de respaldo: acepta {"slug","file"} y el formato
-     antiguo de nombres "2026-09-15-titulo.md" */
   function viaManifest(localDir) {
     return fetchText(localDir + "/posts.json").then(function (text) {
-      var raw = (JSON.parse(text).posts || []);
+      var raw = JSON.parse(text).posts || [];
       var list = [];
       raw.forEach(function (entry) {
         if (entry && typeof entry === "object") {
           if (entry.slug && /^\d{4}-\d{2}-\d{2}(-[a-z0-9\-]+)?\.md$/i.test(entry.file || "")) {
-            list.push({ slug: String(entry.slug), file: String(entry.file), banner: entry.banner || "" });
+            list.push({
+              slug: String(entry.slug),
+              file: String(entry.file),
+              banner: entry.banner || "",
+              banner_w: entry.banner_w,
+              banner_h: entry.banner_h
+            });
           }
           return;
         }
-        var m = String(entry).match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9\-]+)\.md$/i);
-        if (m) list.push({ slug: m[2], file: m[1] + ".md", banner: "" });
+        var match = String(entry).match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9\-]+)\.md$/i);
+        if (match) list.push({ slug: match[2], file: match[1] + ".md", banner: "" });
       });
+      if (!list.length) throw new Error("sin entradas en el manifiesto");
       return sortPosts(list);
     });
   }
 
-  /* En el sitio real el listado sale del árbol de GitHub (rama main):
-     una sola llamada detecta carpetas nuevas y sus banners. La caché se
-     muestra al instante y, si han pasado cinco minutos desde la última
-     consulta, se revalida en segundo plano; si hay cambios se avisa al
-     índice para que se actualice.
-     En local o en una vista previa (cualquier otro host) ese árbol no coincide
-     con lo que sirve el servidor, así que el listado se lee del manifiesto
-     que viaja con la propia rama (posts.json). */
-  var IS_PROD_SITE = location.hostname === "pineappleva.github.io";
-
-  function fetchPosts(localDir, options) {
-    options = options || {};
-    if (!IS_PROD_SITE) {
-      return viaManifest(localDir).then(function (posts) { return { posts: posts, optimistic: true }; });
-    }
-    var cached = readTreeCache();
-    if (cached) {
-      var hasRequiredSlug = !options.requiredSlug || cached.posts.some(function (post) {
-        return post && post.slug === options.requiredSlug;
-      });
-
-      /* Una URL nueva puede no estar en la caché local: en ese caso espera
-         una consulta fresca en vez de enseñar un falso «no existe». */
-      if (!hasRequiredSlug) {
-        markTreeCacheChecked(cached);
-        return viaTrees()
-          .then(function (posts) { return { posts: posts, optimistic: false }; })
-          .catch(function () {
-            return viaManifest(localDir)
-              .then(function (posts) { return { posts: posts, optimistic: true }; })
-              .catch(function () { return { posts: cached.posts, optimistic: false }; });
-          });
-      }
-
-      var age = Date.now() - cached.checkedAt;
-      if (age < 0 || age >= TREE_REVALIDATE_TTL) {
-        /* Se guarda el intento antes de la petición para no duplicarla en
-           recargas o pestañas simultáneas. Si falla, la caché sigue sirviendo. */
-        markTreeCacheChecked(cached);
-        viaTrees().then(function (posts) {
-          if (!samePostList(cached.posts, posts) && typeof options.onRevalidated === "function") {
-            options.onRevalidated({ posts: posts, optimistic: false });
-          }
-        }).catch(function () {});
-      }
-      return Promise.resolve({ posts: cached.posts, optimistic: false });
-    }
-    return viaTrees()
-      .then(function (posts) { return { posts: posts, optimistic: false }; })
-      .catch(function () {
-        return viaManifest(localDir).then(function (posts) { return { posts: posts, optimistic: true }; });
-      });
+  function fetchPosts(localDir) {
+    return viaManifest(localDir).then(function (posts) {
+      return { posts: posts, optimistic: true };
+    });
   }
 
   /* ============================================================
      MODO ÍNDICE (/blog): revista — banner o portada de color, la
      última entrada destacada a todo lo ancho
      ============================================================ */
+  function bindShareButton(button, shareUrl) {
+    if (!button || button.dataset.bound) return;
+    button.dataset.bound = "1";
+    button.addEventListener("click", function () {
+      var url = shareUrl || location.href;
+      function done() {
+        var old = button.textContent;
+        button.textContent = "¡Copiado!";
+        setTimeout(function () { button.textContent = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { prompt("Copia el enlace:", url); });
+      } else {
+        prompt("Copia el enlace:", url);
+      }
+    });
+  }
+
   var listEl = document.querySelector(".md-list");
-  if (listEl) {
+  if (listEl && !listEl.hasAttribute("data-static-rendered")) {
     var apiDir = listEl.getAttribute("data-api-dir") || POSTS_PATH;
     var localDir = (listEl.getAttribute("data-md-dir") || "/" + POSTS_PATH).replace(/\/+$/, "");
     var countEl = document.getElementById("mdCount");
@@ -474,39 +361,35 @@
           var date = postDate(p.file) || "";
           var mins = readingMinutes(md);
           var excerpt = extractExcerpt(md);
-          var bannerFile = p.banner || (isOptimistic ? "banner.png" : "");
+          var bannerFile = p.banner || "";
+          var bannerWidth = parseInt(p.banner_w, 10);
+          var bannerHeight = parseInt(p.banner_h, 10);
+          if (!Number.isFinite(bannerWidth) || bannerWidth < 1) bannerWidth = 1376;
+          if (!Number.isFinite(bannerHeight) || bannerHeight < 1) bannerHeight = 768;
 
           var a = document.createElement("a");
-          a.className = "post-card" + (idx === 0 ? " featured" : "");
+          a.className = "post-card";
+          a.dataset.slug = p.slug;
           a.href = postUrl(p.slug);
-          a.style.animationDelay = (idx * 90) + "ms";
+          a.style.animationDelay = (idx * 60) + "ms";
 
           var cover =
             '<span class="post-cover ' + coverClass(p.slug) + (bannerFile ? " has-img" : "") + '" aria-hidden="true">' +
             (bannerFile
-              ? '<img class="cov-img" src="' + escapeHtml(localDir + "/" + p.slug + "/assets/" + bannerFile) + '" alt="" loading="lazy" decoding="async">'
+              ? '<img class="cov-img" src="' + escapeHtml(localDir + "/" + p.slug + "/assets/" + bannerFile) + '" alt="" width="' + bannerWidth + '" height="' + bannerHeight + '" loading="lazy" decoding="async">'
               : "") +
-            '<span class="cov-no">\u2116 ' + pad2(idx + 1) + "</span>" +
-            '<span class="cov-pine">\uD83C\uDF51</span>' +
-            "</span>";
-
-          var head =
-            '<span class="post-card-head">' +
-            (idx === 0 ? '<span class="pill pill-brand">\u00DAltima entrada</span>' : "") +
-            (date ? '<span class="pill">' + escapeHtml(date) + "</span>" : "") +
-            '<span class="pill">' + mins + " min</span>" +
             "</span>";
 
           a.innerHTML =
             cover +
             '<div class="post-card-body">' +
-            head +
+            '<span class="post-card-head">' +
+            (date ? '<span class="pill">' + escapeHtml(date) + "</span>" : "") +
+            '<span class="pill">' + mins + " min</span>" +
+            "</span>" +
             "<h3>" + escapeHtml(title) + "</h3>" +
             (excerpt ? "<p>" + escapeHtml(excerpt) + "</p>" : "") +
-            '<div class="post-card-meta">' +
-            (idx === 0 ? "<span>Por Pineapple</span>" : "<span></span>") +
             '<span class="post-card-more">Leer la entrada \u2192</span>' +
-            "</div>" +
             "</div>";
 
           listEl.appendChild(a);
@@ -575,7 +458,7 @@
     var legacy = slug.match(/^\d{4}-\d{2}-\d{2}-(.+)$/);
     if (legacy) {
       slug = legacy[1];
-      if (history.replaceState) history.replaceState(null, "", "/blog/" + encodeURIComponent(slug));
+      if (history.replaceState) history.replaceState(null, "", "/blog/" + encodeURIComponent(slug) + "/");
     }
     var VALID = /^[a-z0-9][a-z0-9\-]*$/i;
 
@@ -585,15 +468,20 @@
     var pagerEl = document.getElementById("postPager");
     var shareBtn = document.getElementById("shareBtn");
 
+    if (postEl.hasAttribute("data-static-post")) {
+      bindShareButton(shareBtn, location.origin + postUrl(slug));
+      return;
+    }
+
     function renderError(msg) {
       postEl.innerHTML =
         '<div class="notice"><h3>Esta entrada no aparece</h3>' +
         "<p>" + escapeHtml(msg) + "</p>" +
-        '<p style="margin-top:.6rem;"><a href="/blog">\u2190 Volver al blog</a></p></div>';
+        '<p style="margin-top:.6rem;"><a href="/blog/">\u2190 Volver al blog</a></p></div>';
       if (titleEl) titleEl.textContent = "Entrada no encontrada";
       if (metaEl) metaEl.setAttribute("hidden", "");
       if (bannerEl) bannerEl.setAttribute("hidden", "");
-      document.title = "Entrada no encontrada · Blog · Pineapple";
+      document.title = "Entrada no encontrada · Blog · Pineapple VA";
     }
 
     if (!VALID.test(slug)) {
@@ -616,7 +504,7 @@
         var date = postDate(post.file) || "";
         var mins = readingMinutes(md);
 
-        document.title = title + " · Blog · Pineapple";
+        document.title = title + " · Blog · Pineapple VA";
         if (titleEl) titleEl.textContent = title;
 
         /* fecha, tiempo de lectura y autor bajo el titular */
@@ -631,7 +519,7 @@
         /* ---------- meta dinámicas: canonical, description, og y JSON-LD ---------- */
         var head = document.head || document.getElementsByTagName("head")[0];
         var desc = extractExcerpt(md) || "Una entrada del blog de Pineapple.";
-        var absUrl = location.origin + "/blog/" + encodeURIComponent(post.slug);
+        var absUrl = location.origin + "/blog/" + encodeURIComponent(post.slug) + "/";
         var dateIso = (String(post.file).match(/^\d{4}-\d{2}-\d{2}/) || [""])[0];
 
         function upsertMeta(attr, key, content) {
@@ -694,7 +582,7 @@
 
         /* banner de la entrada, si tiene (o se prueba, en modo manifiesto) */
         if (bannerEl) {
-          var bFile = post.banner || (data.optimistic ? "banner.png" : "");
+          var bFile = post.banner || "";
           if (bFile) {
             bannerEl.addEventListener("error", function () { bannerEl.setAttribute("hidden", ""); });
             bannerEl.addEventListener("load", function () {
@@ -713,22 +601,7 @@
         postEl.innerHTML = renderMarkdown(stripFirstHeading(md), makeResolver(post, localDir2));
 
         /* Compartir: copiar el enlace limpio */
-        if (shareBtn && !shareBtn.dataset.bound) {
-          shareBtn.dataset.bound = "1";
-          shareBtn.addEventListener("click", function () {
-            var url = location.href;
-            function done() {
-              var old = shareBtn.textContent;
-              shareBtn.textContent = "¡Copiado!";
-              setTimeout(function () { shareBtn.textContent = old; }, 1600);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(url).then(done, function () { prompt("Copia el enlace:", url); });
-            } else {
-              prompt("Copia el enlace:", url);
-            }
-          });
-        }
+        bindShareButton(shareBtn, location.origin + postUrl(slug));
 
         /* Anterior (más reciente) / Siguiente (más antigua) */
         if (pagerEl) {

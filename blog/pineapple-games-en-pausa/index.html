@@ -10,27 +10,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <title>Entrada · Blog · Pineapple VA</title>
-  <meta name="description" content="Una entrada del blog de Pineapple.">
+  <title>Pineapple Games se queda en pausa · Blog · Pineapple VA</title>
+  <meta name="description" content="Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha.">
+  <meta name="author" content="Pineapple VA">
   <meta name="theme-color" content="#131007">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="alternate" type="application/rss+xml" title="Blog de Pineapple VA" href="/blog/feed.xml">
+  <link rel="canonical" href="https://pineappleva.github.io/blog/pineapple-games-en-pausa/">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="Pineapple VA">
-  <meta property="og:title" content="Entrada · Blog · Pineapple">
-  <meta property="og:description" content="Una entrada del blog de Pineapple.">
-  <meta property="og:image" content="https://pineappleva.github.io/assets/img/icon-512.png">
+  <meta property="og:title" content="Pineapple Games se queda en pausa">
+  <meta property="og:description" content="Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha.">
+  <meta property="og:url" content="https://pineappleva.github.io/blog/pineapple-games-en-pausa/">
+  <meta property="og:image" content="https://pineappleva.github.io/blog/posts/pineapple-games-en-pausa/assets/banner.jpg">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@pineapplevacorp">
+  <meta name="twitter:title" content="Pineapple Games se queda en pausa">
+  <meta name="twitter:description" content="Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha.">
+  <meta name="twitter:image:alt" content="Un mando de juegos de papel negro sobre fondo crema, con dos barras de pausa ámbar al lado.">
+  <meta name="twitter:image" content="https://pineappleva.github.io/blog/posts/pineapple-games-en-pausa/assets/banner.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Un mando de juegos de papel negro sobre fondo crema, con dos barras de pausa ámbar al lado.">
+  <meta property="article:published_time" content="2026-11-11T09:00:00+01:00">
+  <meta property="article:author" content="Pineapple VA">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Pineapple Games se queda en pausa", "description": "Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha.", "datePublished": "2026-11-11", "dateModified": "2026-11-11", "inLanguage": "es", "url": "https://pineappleva.github.io/blog/pineapple-games-en-pausa/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pineappleva.github.io/blog/pineapple-games-en-pausa/"}, "image": ["https://pineappleva.github.io/blog/posts/pineapple-games-en-pausa/assets/banner.jpg"], "author": {"@type": "Organization", "name": "Pineapple VA", "url": "https://pineappleva.github.io/"}, "publisher": {"@type": "Organization", "name": "Pineapple VA", "logo": {"@type": "ImageObject", "url": "https://pineappleva.github.io/assets/img/icon-512.png", "width": 512, "height": 512}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pineappleva.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://pineappleva.github.io/blog/"}, {"@type": "ListItem", "position": 3, "name": "Pineapple Games se queda en pausa"}]}</script>
 
   <link rel="icon" type="image/png" href="/assets/img/pineapple.png">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="light dark">
   <script>
-    /* Tema: se aplica ANTES de pintar para evitar parpadeo.
-       Orden: localStorage('pa-theme') -> prefers-color-scheme -> dark */
+    /* Oscuro de marca; respeta la preferencia clara y recuerda la elección. */
     (function () {
       var t = null;
       try { t = localStorage.getItem('pa-theme'); } catch (e) {}
@@ -39,128 +56,149 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#131007');
+      if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261111">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Tema: se sigue la preferencia del sistema; el botón recuerda la elección. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('pa-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202w">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
+<noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-        <img src="/assets/img/pineapple.png" alt="" width="34" height="34">
-        <span><span translate="no">Pineapple</span><small>Making things a little bit better</small></span>
+        <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+        <span class="brand-wordmark">
+          <span translate="no">Pineapple</span>
+          <small>Making things a little bit better</small>
+        </span>
       </a>
-
-      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="/">Inicio</a></li>
-          <li><a href="/blog">Blog</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
           <li class="dropdown">
-            <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="infoMenu">
               Información
-              <svg class="caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <ul class="dropdown-menu" hidden>
-        <li><a href="/proyectos">Proyectos</a></li>
-        <li><a href="/comunidad">Comunidad</a></li>
-        <li><a href="/equipo">Equipo</a></li>
-        <li><a href="/contacto">Contacto</a></li>
+            <ul id="infoMenu" class="dropdown-menu" hidden>
+              <li><a href="/comunidad/">Comunidad</a></li>
+              <li><a href="/equipo/">Equipo</a></li>
+              <li><a href="/contacto/">Contacto</a></li>
             </ul>
           </li>
         </ul>
       </nav>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre tema oscuro y claro" title="Cambiar tema">
-        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
-        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre tema oscuro y claro" title="Cambiar tema">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú">
+          <svg class="ico-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="ico-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-
-    <div class="wrap">
-      <a class="back-link" href="/blog">← Volver al blog</a>
-    </div>
+    <div class="wrap"><a class="back-link" href="/blog/">← Volver al blog</a></div>
 
     <section class="post-hero">
       <div class="wrap">
         <p class="kicker">Blog · Pineapple</p>
-        <h1 id="postTitle">Cargando…</h1>
-        <p class="post-hero-meta" id="postMeta" hidden></p>
-        <img id="postBanner" class="post-banner" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+        <h1 id="postTitle">Pineapple Games se queda en pausa</h1>
+        <p class="post-hero-meta" id="postMeta"><span class="pill">11 nov 2026</span><span class="pill">2 min</span><span class="pill author">Por Pineapple</span></p>
+        <img id="postBanner" class="post-banner" src="/blog/posts/pineapple-games-en-pausa/assets/banner.jpg" width="1376" height="768" alt="Un mando de juegos de papel negro sobre fondo crema, con dos barras de pausa ámbar al lado." decoding="async" fetchpriority="high">
       </div>
     </section>
 
     <section class="section post-section">
       <div class="wrap">
-        <article class="md-post single" id="mdPost" data-md-dir="/blog/posts" data-api-dir="blog/posts">
-          <div class="skel-post" aria-hidden="true">
-            <div class="skel-line w60"></div>
-            <div class="skel-line w100"></div>
-            <div class="skel-line w100"></div>
-            <div class="skel-line w90"></div>
-            <div class="skel-line w100"></div>
-            <div class="skel-line w45"></div>
-          </div>
+        <article class="md-post single" id="mdPost" data-md-dir="/blog/posts" data-api-dir="blog/posts" data-static-post="pineapple-games-en-pausa">
+          <blockquote><strong>Nota de actualización (2 dic 2026):</strong> entrada de noviembre conservada como archivo. Pineapple Games sigue en pausa.</blockquote>
+        <p>Pineapple Games se queda en pausa. Quisimos que esto fuera una casa de juegos y hoy reconocemos que elegimos el camino equivocado: toca volver a lo que somos.</p>
+        <h2 id="que-significa-exactamente">Qué significa exactamente</h2>
+        <p>Lo decimos claro, para que no haya dudas:</p>
+        <ul>
+        <li><strong>No se cierra nada.</strong> El hub sigue en pie y todo lo que ya existe sigue funcionando igual que siempre.</li><li><strong>No habrá novedades.</strong> Dejamos de publicar juegos nuevos y de mover esa sección por ahora.</li><li><strong>El resto no cambia.</strong> Pineapple sigue siendo Pineapple: Study+, Better Discovery, este blog y las cosas de siempre.</li></ul>
+        <h2 id="como-lo-hemos-visto">Cómo lo hemos visto</h2>
+        <p>Hacer juegos nos ha gustado y nos ha dado por aprender un montón. Detrás de Dopamina, Trade Up, IMTLazarus, FNAS y SimulaGoal hay noches largas, ideas a las tres de la mañana y más de un bug que apareció justo cuando ya lo habíamos dado por terminado.</p>
+        <p>Pero mientras estábamos en eso, lo que de verdad nos importa —hacer cosas útiles para los colegios— se quedaba un poco de lado. Un día nos paramos, miramos dónde estábamos y nos preguntamos: ¿esto es lo que queremos que sea Pineapple? La respuesta fue no.</p>
+        <p>Así que aquí estamos, reconociendo que elegimos el camino equivocado y dando un paso atrás.</p>
+        <h2 id="lo-que-nos-llevamos">Lo que nos llevamos</h2>
+        <p>No nos arrepentimos del camino, aunque no fuera el bueno. De los juegos salimos sabiendo más de lo que sabíamos: a diseñar para alguien que se aburre en diez segundos, a medir antes de opinar y a publicar algo aunque no estuviera perfecto.</p>
+        <p>Esas lecciones no se quedan en el hub. Se vienen con nosotros a los colegios, que es donde de verdad hacen falta.</p>
+        <h2 id="que-viene-ahora">Qué viene ahora</h2>
+        <p>Ahora toca volver al origen: Pineapple nació haciendo webs y herramientas para los colegios, y eso sigue en pie. En el blog seguiremos contándolo, y en el hub de juegos todo queda como está por si quieres revivirlo.</p>
+        <p>Si estás en un colegio y tienes una idea que te quitaría trabajo de encima, escríbenos. Es lo que mejor sabemos hacer.</p>
+        <p>Gracias por jugar.</p>
         </article>
+        <noscript><p class="notice">Para leer las entradas hace falta JavaScript. También puedes escribirnos y te las contamos.</p></noscript>
 
         <div class="post-actions">
           <button id="shareBtn" class="btn small ghost" type="button">Copiar enlace</button>
-          <a class="btn small ghost" href="/blog">Todas las entradas</a>
+          <a class="btn small ghost" href="/blog/">Todas las entradas</a>
         </div>
 
-        <nav class="post-pager" id="postPager" hidden aria-label="Más entradas del blog"></nav>
+        <nav class="post-pager" id="postPager" aria-label="Más entradas del blog"><a class="pager-card prev" href="/blog/adios-a-y/"><span class="dir">← Más reciente</span><span class="t">Y termina después de ocho meses</span></a><a class="pager-card next" href="/blog/de-school-utilities-a-study-plus/"><span class="dir">Más antigua →</span><span class="t">De School Utilities a Study+</span></a></nav>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
+      <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
-        <a class="brand" href="/">
-          <img src="/assets/img/pineapple.png" alt="" width="38" height="38">
-          <span><span translate="no">Pineapple</span><small>Making things a little bit better</small></span>
+        <a class="brand" href="/" aria-label="Pineapple — inicio">
+          <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+          <span class="brand-wordmark">
+            <span translate="no">Pineapple</span>
+          </span>
         </a>
-        <p class="footer-note">Hecho con 🍍 en Valladolid por <strong>Pineapple VA</strong>.<br>
-        Productos digitales y herramientas para colegios: útiles, sencillos y cercanos.</p>
+        <p class="footer-note">Hecho en Valladolid.<br>
+        Herramientas digitales para la enseñanza.</p>
       </div>
 
       <nav class="footer-col" aria-label="Enlaces del sitio">
-        <h3>Explora</h3>
+        <h3>La web</h3>
         <ul>
           <li><a href="/">Inicio</a></li>
-          <li><a href="/proyectos">Proyectos</a></li>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/comunidad">Comunidad</a></li>
-          <li><a href="/equipo">Equipo</a></li>
-          <li><a href="/contacto">Contacto</a></li>
-          <li><a href="https://statuspage.incident.io/pineappleva" target="_blank" rel="noopener" class="link">Estado del servicio ↗</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/comunidad/">Comunidad</a></li>
+          <li><a href="/equipo/">Equipo</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><a href="/estado/">Estado del servicio</a></li>
+          <li><a href="/terminos/">Términos y condiciones</a></li>
         </ul>
       </nav>
 
-      <nav class="footer-col" aria-label="Nuestros productos">
-        <h3>Productos</h3>
+      <nav class="footer-col" aria-label="Nuestros proyectos">
+        <h3>Proyectos</h3>
         <ul>
-          <li><span>Study+ · Próximamente</span></li>
-          <li><a href="https://pineappleva.github.io/Better-Discovery/" target="_blank" rel="noopener">Better Discovery ↗</a></li>
-          <li><a href="https://complain.base44.app/" target="_blank" rel="noopener">Y · Red social ↗</a></li>
+        <li><a href="/proyectos/study-plus/">Study+</a></li>
+        <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/blog/adios-a-y/">Y</a> <span class="footer-tag footer-tag--archived">Cerrado</span></li>
         </ul>
       </nav>
 
@@ -176,28 +214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> <span translate="no">Pineapple</span> · <span translate="no">Making things a little bit better</span></p>
-      <p>Hecho con 🍍 en Valladolid</p>
-    </div>
-
-    <div class="wave wave-footer" aria-hidden="true">
-      <svg class="wave-defs" width="0" height="0" focusable="false" aria-hidden="true">
-        <defs>
-          <linearGradient id="wgrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
-            <stop offset="0" stop-color="#f5a623"/>
-            <stop offset="0.25" stop-color="#ffd166"/>
-            <stop offset="0.5" stop-color="#f5a623"/>
-            <stop offset="0.75" stop-color="#ffd166"/>
-            <stop offset="1" stop-color="#f5a623"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <div class="wave-layer wave-back">
-        <div class="wave-track wave-track-rev"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,54.9 L16,56.2 L32,57.5 L48,58.8 L64,60.2 L80,61.6 L96,63.0 L112,64.4 L128,65.8 L144,67.1 L160,68.5 L176,69.9 L192,71.2 L208,72.5 L224,73.7 L240,74.9 L256,76.0 L272,77.1 L288,78.1 L304,79.1 L320,80.0 L336,80.8 L352,81.5 L368,82.1 L384,82.7 L400,83.1 L416,83.5 L432,83.8 L448,83.9 L464,84.0 L480,84.0 L496,83.8 L512,83.6 L528,83.3 L544,82.9 L560,82.4 L576,81.8 L592,81.1 L608,80.4 L624,79.5 L640,78.6 L656,77.6 L672,76.6 L688,75.5 L704,74.3 L720,73.1 L736,71.8 L752,70.5 L768,69.2 L784,67.8 L800,66.4 L816,65.0 L832,63.6 L848,62.2 L864,60.9 L880,59.5 L896,58.1 L912,56.8 L928,55.5 L944,54.3 L960,53.1 L976,52.0 L992,50.9 L1008,49.9 L1024,48.9 L1040,48.0 L1056,47.2 L1072,46.5 L1088,45.9 L1104,45.3 L1120,44.9 L1136,44.5 L1152,44.2 L1168,44.1 L1184,44.0 L1200,44.0 L1216,44.2 L1232,44.4 L1248,44.7 L1264,45.1 L1280,45.6 L1296,46.2 L1312,46.9 L1328,47.6 L1344,48.5 L1360,49.4 L1376,50.4 L1392,51.4 L1408,52.5 L1424,53.7 L1440,54.9 L1456,56.2 L1472,57.5 L1488,58.8 L1504,60.2 L1520,61.6 L1536,63.0 L1552,64.4 L1568,65.8 L1584,67.1 L1600,68.5 L1616,69.9 L1632,71.2 L1648,72.5 L1664,73.7 L1680,74.9 L1696,76.0 L1712,77.1 L1728,78.1 L1744,79.1 L1760,80.0 L1776,80.8 L1792,81.5 L1808,82.1 L1824,82.7 L1840,83.1 L1856,83.5 L1872,83.8 L1888,83.9 L1904,84.0 L1920,84.0 L1936,83.8 L1952,83.6 L1968,83.3 L1984,82.9 L2000,82.4 L2016,81.8 L2032,81.1 L2048,80.4 L2064,79.5 L2080,78.6 L2096,77.6 L2112,76.6 L2128,75.5 L2144,74.3 L2160,73.1 L2176,71.8 L2192,70.5 L2208,69.2 L2224,67.8 L2240,66.4 L2256,65.0 L2272,63.6 L2288,62.2 L2304,60.9 L2320,59.5 L2336,58.1 L2352,56.8 L2368,55.5 L2384,54.3 L2400,53.1 L2416,52.0 L2432,50.9 L2448,49.9 L2464,48.9 L2480,48.0 L2496,47.2 L2512,46.5 L2528,45.9 L2544,45.3 L2560,44.9 L2576,44.5 L2592,44.2 L2608,44.1 L2624,44.0 L2640,44.0 L2656,44.2 L2672,44.4 L2688,44.7 L2704,45.1 L2720,45.6 L2736,46.2 L2752,46.9 L2768,47.6 L2784,48.5 L2800,49.4 L2816,50.4 L2832,51.4 L2848,52.5 L2864,53.7 L2880,54.9 L2880,120 L0,120 Z" fill="url(#wgrad)"/></svg><svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,54.9 L16,56.2 L32,57.5 L48,58.8 L64,60.2 L80,61.6 L96,63.0 L112,64.4 L128,65.8 L144,67.1 L160,68.5 L176,69.9 L192,71.2 L208,72.5 L224,73.7 L240,74.9 L256,76.0 L272,77.1 L288,78.1 L304,79.1 L320,80.0 L336,80.8 L352,81.5 L368,82.1 L384,82.7 L400,83.1 L416,83.5 L432,83.8 L448,83.9 L464,84.0 L480,84.0 L496,83.8 L512,83.6 L528,83.3 L544,82.9 L560,82.4 L576,81.8 L592,81.1 L608,80.4 L624,79.5 L640,78.6 L656,77.6 L672,76.6 L688,75.5 L704,74.3 L720,73.1 L736,71.8 L752,70.5 L768,69.2 L784,67.8 L800,66.4 L816,65.0 L832,63.6 L848,62.2 L864,60.9 L880,59.5 L896,58.1 L912,56.8 L928,55.5 L944,54.3 L960,53.1 L976,52.0 L992,50.9 L1008,49.9 L1024,48.9 L1040,48.0 L1056,47.2 L1072,46.5 L1088,45.9 L1104,45.3 L1120,44.9 L1136,44.5 L1152,44.2 L1168,44.1 L1184,44.0 L1200,44.0 L1216,44.2 L1232,44.4 L1248,44.7 L1264,45.1 L1280,45.6 L1296,46.2 L1312,46.9 L1328,47.6 L1344,48.5 L1360,49.4 L1376,50.4 L1392,51.4 L1408,52.5 L1424,53.7 L1440,54.9 L1456,56.2 L1472,57.5 L1488,58.8 L1504,60.2 L1520,61.6 L1536,63.0 L1552,64.4 L1568,65.8 L1584,67.1 L1600,68.5 L1616,69.9 L1632,71.2 L1648,72.5 L1664,73.7 L1680,74.9 L1696,76.0 L1712,77.1 L1728,78.1 L1744,79.1 L1760,80.0 L1776,80.8 L1792,81.5 L1808,82.1 L1824,82.7 L1840,83.1 L1856,83.5 L1872,83.8 L1888,83.9 L1904,84.0 L1920,84.0 L1936,83.8 L1952,83.6 L1968,83.3 L1984,82.9 L2000,82.4 L2016,81.8 L2032,81.1 L2048,80.4 L2064,79.5 L2080,78.6 L2096,77.6 L2112,76.6 L2128,75.5 L2144,74.3 L2160,73.1 L2176,71.8 L2192,70.5 L2208,69.2 L2224,67.8 L2240,66.4 L2256,65.0 L2272,63.6 L2288,62.2 L2304,60.9 L2320,59.5 L2336,58.1 L2352,56.8 L2368,55.5 L2384,54.3 L2400,53.1 L2416,52.0 L2432,50.9 L2448,49.9 L2464,48.9 L2480,48.0 L2496,47.2 L2512,46.5 L2528,45.9 L2544,45.3 L2560,44.9 L2576,44.5 L2592,44.2 L2608,44.1 L2624,44.0 L2640,44.0 L2656,44.2 L2672,44.4 L2688,44.7 L2704,45.1 L2720,45.6 L2736,46.2 L2752,46.9 L2768,47.6 L2784,48.5 L2800,49.4 L2816,50.4 L2832,51.4 L2848,52.5 L2864,53.7 L2880,54.9 L2880,120 L0,120 Z" fill="url(#wgrad)"/></svg></div>
-      </div>
-      <div class="wave-layer wave-front">
-        <div class="wave-track"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,32.0 L16,32.1 L32,32.3 L48,32.6 L64,33.0 L80,33.6 L96,34.2 L112,35.0 L128,36.0 L144,37.0 L160,38.1 L176,39.3 L192,40.6 L208,42.0 L224,43.5 L240,45.0 L256,46.6 L272,48.3 L288,50.0 L304,51.7 L320,53.5 L336,55.3 L352,57.1 L368,58.9 L384,60.7 L400,62.5 L416,64.3 L432,66.0 L448,67.7 L464,69.4 L480,71.0 L496,72.5 L512,74.0 L528,75.4 L544,76.7 L560,77.9 L576,79.0 L592,80.0 L608,81.0 L624,81.8 L640,82.4 L656,83.0 L672,83.4 L688,83.7 L704,83.9 L720,84.0 L736,83.9 L752,83.7 L768,83.4 L784,83.0 L800,82.4 L816,81.8 L832,81.0 L848,80.0 L864,79.0 L880,77.9 L896,76.7 L912,75.4 L928,74.0 L944,72.5 L960,71.0 L976,69.4 L992,67.7 L1008,66.0 L1024,64.3 L1040,62.5 L1056,60.7 L1072,58.9 L1088,57.1 L1104,55.3 L1120,53.5 L1136,51.7 L1152,50.0 L1168,48.3 L1184,46.6 L1200,45.0 L1216,43.5 L1232,42.0 L1248,40.6 L1264,39.3 L1280,38.1 L1296,37.0 L1312,36.0 L1328,35.0 L1344,34.2 L1360,33.6 L1376,33.0 L1392,32.6 L1408,32.3 L1424,32.1 L1440,32.0 L1456,32.1 L1472,32.3 L1488,32.6 L1504,33.0 L1520,33.6 L1536,34.2 L1552,35.0 L1568,36.0 L1584,37.0 L1600,38.1 L1616,39.3 L1632,40.6 L1648,42.0 L1664,43.5 L1680,45.0 L1696,46.6 L1712,48.3 L1728,50.0 L1744,51.7 L1760,53.5 L1776,55.3 L1792,57.1 L1808,58.9 L1824,60.7 L1840,62.5 L1856,64.3 L1872,66.0 L1888,67.7 L1904,69.4 L1920,71.0 L1936,72.5 L1952,74.0 L1968,75.4 L1984,76.7 L2000,77.9 L2016,79.0 L2032,80.0 L2048,81.0 L2064,81.8 L2080,82.4 L2096,83.0 L2112,83.4 L2128,83.7 L2144,83.9 L2160,84.0 L2176,83.9 L2192,83.7 L2208,83.4 L2224,83.0 L2240,82.4 L2256,81.8 L2272,81.0 L2288,80.0 L2304,79.0 L2320,77.9 L2336,76.7 L2352,75.4 L2368,74.0 L2384,72.5 L2400,71.0 L2416,69.4 L2432,67.7 L2448,66.0 L2464,64.3 L2480,62.5 L2496,60.7 L2512,58.9 L2528,57.1 L2544,55.3 L2560,53.5 L2576,51.7 L2592,50.0 L2608,48.3 L2624,46.6 L2640,45.0 L2656,43.5 L2672,42.0 L2688,40.6 L2704,39.3 L2720,38.1 L2736,37.0 L2752,36.0 L2768,35.0 L2784,34.2 L2800,33.6 L2816,33.0 L2832,32.6 L2848,32.3 L2864,32.1 L2880,32.0 L2880,120 L0,120 Z" fill="url(#wgrad)"/></svg><svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path d="M0,32.0 L16,32.1 L32,32.3 L48,32.6 L64,33.0 L80,33.6 L96,34.2 L112,35.0 L128,36.0 L144,37.0 L160,38.1 L176,39.3 L192,40.6 L208,42.0 L224,43.5 L240,45.0 L256,46.6 L272,48.3 L288,50.0 L304,51.7 L320,53.5 L336,55.3 L352,57.1 L368,58.9 L384,60.7 L400,62.5 L416,64.3 L432,66.0 L448,67.7 L464,69.4 L480,71.0 L496,72.5 L512,74.0 L528,75.4 L544,76.7 L560,77.9 L576,79.0 L592,80.0 L608,81.0 L624,81.8 L640,82.4 L656,83.0 L672,83.4 L688,83.7 L704,83.9 L720,84.0 L736,83.9 L752,83.7 L768,83.4 L784,83.0 L800,82.4 L816,81.8 L832,81.0 L848,80.0 L864,79.0 L880,77.9 L896,76.7 L912,75.4 L928,74.0 L944,72.5 L960,71.0 L976,69.4 L992,67.7 L1008,66.0 L1024,64.3 L1040,62.5 L1056,60.7 L1072,58.9 L1088,57.1 L1104,55.3 L1120,53.5 L1136,51.7 L1152,50.0 L1168,48.3 L1184,46.6 L1200,45.0 L1216,43.5 L1232,42.0 L1248,40.6 L1264,39.3 L1280,38.1 L1296,37.0 L1312,36.0 L1328,35.0 L1344,34.2 L1360,33.6 L1376,33.0 L1392,32.6 L1408,32.3 L1424,32.1 L1440,32.0 L1456,32.1 L1472,32.3 L1488,32.6 L1504,33.0 L1520,33.6 L1536,34.2 L1552,35.0 L1568,36.0 L1584,37.0 L1600,38.1 L1616,39.3 L1632,40.6 L1648,42.0 L1664,43.5 L1680,45.0 L1696,46.6 L1712,48.3 L1728,50.0 L1744,51.7 L1760,53.5 L1776,55.3 L1792,57.1 L1808,58.9 L1824,60.7 L1840,62.5 L1856,64.3 L1872,66.0 L1888,67.7 L1904,69.4 L1920,71.0 L1936,72.5 L1952,74.0 L1968,75.4 L1984,76.7 L2000,77.9 L2016,79.0 L2032,80.0 L2048,81.0 L2064,81.8 L2080,82.4 L2096,83.0 L2112,83.4 L2128,83.7 L2144,83.9 L2160,84.0 L2176,83.9 L2192,83.7 L2208,83.4 L2224,83.0 L2240,82.4 L2256,81.8 L2272,81.0 L2288,80.0 L2304,79.0 L2320,77.9 L2336,76.7 L2352,75.4 L2368,74.0 L2384,72.5 L2400,71.0 L2416,69.4 L2432,67.7 L2448,66.0 L2464,64.3 L2480,62.5 L2496,60.7 L2512,58.9 L2528,57.1 L2544,55.3 L2560,53.5 L2576,51.7 L2592,50.0 L2608,48.3 L2624,46.6 L2640,45.0 L2656,43.5 L2672,42.0 L2688,40.6 L2704,39.3 L2720,38.1 L2736,37.0 L2752,36.0 L2768,35.0 L2784,34.2 L2800,33.6 L2816,33.0 L2832,32.6 L2848,32.3 L2864,32.1 L2880,32.0 L2880,120 L0,120 Z" fill="url(#wgrad)"/></svg></div>
-      </div>
+      <p>© <span id="year">2026</span> <span translate="no">Pineapple VA</span></p>
     </div>
   </footer>
 
@@ -205,7 +222,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="/assets/js/main.js?v=20261111" defer></script>
-  <script src="/assets/js/blog.js" defer></script>
+  <script src="/assets/js/main.js?v=20261202w" defer></script>
 </body>
 </html>

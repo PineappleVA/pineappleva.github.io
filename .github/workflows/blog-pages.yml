@@ -1,14 +1,14 @@
-# Páginas estáticas de las entradas del blog
+# Páginas estáticas con URL limpia (200 real)
 # ------------------------------------------------------------
-# GitHub Pages solo sirve archivos reales: /blog/<slug> caería en el
-# 404 (con estado HTTP 404), y Google no indexa lo que responde 404.
-# Este workflow genera una copia indexable de entrada.html en
-# blog/<slug>/index.html para cada carpeta de blog/posts/, de modo que
-# la entrada se sirva con estado 200 y la URL limpia siga funcionando
-# igual (la plantilla lee el slug del pathname).
+# GitHub Pages solo sirve archivos reales: /blog/<slug> o /proyectos
+# caerían en 404.html con estado HTTP 404, y Google no indexa un 404.
+# Este workflow genera páginas indexables para cada entrada del blog y
+# sincroniza las páginas principales con sus copias en carpetas limpias.
+# Así la URL responde 200 y el sitemap no da errores.
+# Las fichas individuales de producto son HTML estático mantenido en el repo.
 #
-# Se dispara solo cuando cambian las entradas o la plantilla, y se
-# commitea con [skip ci] para no re-dispararse a sí mismo.
+# Se dispara cuando cambian las entradas o sus plantillas, y se commitea
+# con [skip ci] para no re-dispararse a sí mismo.
 
 name: Blog — páginas estáticas
 
@@ -18,6 +18,17 @@ on:
     paths:
       - "blog/posts/**"
       - "entrada.html"
+      - "index.html"
+      - "404.html"
+      - "proyectos.html"
+      - "comunidad.html"
+      - "equipo.html"
+      - "contacto.html"
+      - "blog.html"
+      - "estado.html"
+      - "terminos.html"
+      - "scripts/build_blog_pages.py"
+      - "scripts/sync_pages.py"
   workflow_dispatch:
 
 permissions:
@@ -29,27 +40,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generar blog/<slug>/index.html desde entrada.html
+      - name: Sincronizar la cabecera compartida y generar páginas del blog
         run: |
           set -e
-          # una página por entrada (sin el noindex de la plantilla)
-          for d in blog/posts/*/; do
-            slug="$(basename "$d")"
-            mkdir -p "blog/$slug"
-            sed -e '/<meta name="robots" content="noindex">/d' entrada.html > "blog/$slug/index.html"
-          done
-          # limpia las páginas de entradas borradas
-          for d in blog/*/; do
-            name="$(basename "$d")"
-            [ "$name" = "posts" ] && continue
-            [ -d "blog/posts/$name" ] || rm -rf "$d"
-          done
+          # La plantilla de entrada recibe la cabecera actual antes de generar los HTML.
+          python3 scripts/sync_pages.py
+          # Cada entrada queda en una carpeta con su contenido y sus metadatos.
+          python3 scripts/build_blog_pages.py
 
       - name: Commit (sin re-disparar el workflow)
         run: |
           git config user.name "pineapple-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog
+          git add blog proyectos comunidad equipo contacto estado terminos scripts blog.html proyectos.html comunidad.html equipo.html contacto.html estado.html terminos.html index.html entrada.html 404.html
           if git diff --cached --quiet; then
             echo "Sin cambios: las páginas ya estaban generadas."
             exit 0
