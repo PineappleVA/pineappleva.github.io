@@ -2,13 +2,12 @@
 # ------------------------------------------------------------
 # GitHub Pages solo sirve archivos reales: /blog/<slug> o /proyectos
 # caerían en 404.html con estado HTTP 404, y Google no indexa un 404.
-# Este workflow genera copias indexables:
-#   · blog/<slug>/index.html para cada entrada (sin el noindex).
-#   · proyectos/, comunidad/, equipo/, contacto/ y blog/index.html
-#     para las páginas principales, con cabecera y pie sincronizados.
-# Así la URL limpia responde 200 y el sitemap no da errores.
+# Este workflow genera páginas indexables para cada entrada del blog y
+# sincroniza las páginas principales con sus copias en carpetas limpias.
+# Así la URL responde 200 y el sitemap no da errores.
+# Las fichas individuales de producto son HTML estático mantenido en el repo.
 #
-# Se dispara cuando cambian las entradas o las páginas, y se commitea
+# Se dispara cuando cambian las entradas o sus plantillas, y se commitea
 # con [skip ci] para no re-dispararse a sí mismo.
 
 name: Blog — páginas estáticas

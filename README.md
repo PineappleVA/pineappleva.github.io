@@ -45,27 +45,30 @@ blog/posts/
   hay `assets/banner.*`, se usa como portada de la tarjeta y del hero.
 - El índice es una retícula uniforme de dos columnas: **todas** las entradas
   llevan imagen, fecha, tiempo de lectura y extracto. En móvil pasa a una.
-- La letra Y del comunicado de cierre se escribe con el glifo doble de la
-  tipografía original; es deliberado.
+- La Y inicial del comunicado «Y termina después de ocho meses» se compone
+  con Archivo Black mediante `::first-letter`, sin sustituirla por un glifo
+  matemático.
 
 ### Páginas estáticas y URLs limpias
 
-GitHub Pages no sirve `/blog/<slug>` ni `/proyectos/<slug>` si solo existe una
-plantilla. Por eso se generan archivos reales:
+GitHub Pages necesita un `index.html` real en cada URL limpia. Las entradas del
+blog se generan desde Markdown; las fichas de producto se mantienen como HTML
+estático en sus carpetas. Para regenerar las entradas y sincronizar las páginas
+principales:
 
 ```bash
-python3 scripts/build_blog_pages.py     # blog/<slug>/index.html
-python3 scripts/build_project_pages.py  # proyectos/<slug>/index.html
-python3 scripts/sync_pages.py           # cabecera, pie, tema y copias limpias
+python3 scripts/build_blog_pages.py  # blog/<slug>/index.html
+python3 scripts/sync_pages.py       # cabecera, pie, tema y copias limpias
 ```
 
 `build_blog_pages.py` incrusta el artículo y sus metadatos en el HTML, de modo
 que el contenido existe aunque JavaScript no se ejecute. `blog.js` lo actualiza
 en cliente y añade canonical, Open Graph, JSON-LD y navegación entre entradas.
 
-El workflow `.github/workflows/blog-pages.yml` ejecuta los generadores en cada
-push a `main` que toque entradas o páginas, y commitea el resultado con
-`[skip ci]`. Las URLs del sitemap usan la barra final de las carpetas.
+El workflow `.github/workflows/blog-pages.yml` genera las páginas estáticas de
+las entradas y sincroniza las páginas principales cuando cambian las entradas
+o sus plantillas; commitea el resultado con `[skip ci]`. Las URLs del sitemap
+usan la barra final de las carpetas.
 
 ## Diseño
 
