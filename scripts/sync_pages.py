@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261202l"
+VERSION = "20261202m"
 PAGES = ["blog", "proyectos", "comunidad", "equipo", "contacto"]
 
 index = (ROOT / "index.html").read_text(encoding="utf-8")

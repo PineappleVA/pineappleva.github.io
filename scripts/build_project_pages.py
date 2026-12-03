@@ -10,7 +10,7 @@ from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261202l"
+VERSION = "20261202m"
 
 HEADER = """<!DOCTYPE html>
 <html lang="es">
