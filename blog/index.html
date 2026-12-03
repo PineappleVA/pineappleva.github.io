@@ -55,7 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261202m">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202w">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://pineappleva.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pineappleva.github.io/blog/"}]},{"@type":"Blog","@id":"https://pineappleva.github.io/blog/#blog","url":"https://pineappleva.github.io/blog/","name":"Blog de Pineapple VA","description":"Notas de Pineapple VA: cambios de nombre, decisiones y cierres de proyectos, contados con fechas y sin adornos.","inLanguage":"es","publisher":{"@type":"Organization","name":"Pineapple VA","url":"https://pineappleva.github.io/"}}]}</script>
 </head>
 <body>
@@ -69,13 +69,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
-            <span translate="no">Pineapple</span>
+        <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+        <span class="brand-wordmark">
+          <span translate="no">Pineapple</span>
+          <small>Making things a little bit better</small>
+        </span>
       </a>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="/">Inicio</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
           <li><a href="/blog/" aria-current="page">Blog</a></li>
           <li class="dropdown">
             <button type="button" class="drop-btn" aria-expanded="false" aria-controls="infoMenu">
@@ -83,7 +87,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul id="infoMenu" class="dropdown-menu" hidden>
-              <li><a href="/proyectos/">Proyectos</a></li>
               <li><a href="/comunidad/">Comunidad</a></li>
               <li><a href="/equipo/">Equipo</a></li>
               <li><a href="/contacto/">Contacto</a></li>
@@ -116,7 +119,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="kicker">Notas de trabajo</p>
         <h1>Blog</h1>
         <p class="sub">Decisiones, cambios de nombre y proyectos que se pausan. Lo que va
-        pasando en Pineapple, contado con fechas. <span id="mdCount" class="hero-count"></span></p>
+        pasando en Pineapple, contado con fechas. <span id="mdCount" class="hero-count">6 entradas</span></p>
       </div>
     </section>
 
@@ -126,23 +129,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2>Entradas</h2>
           <span class="md-hint">De la más reciente a la más antigua</span>
         </div>
-        <div class="md-list" data-md-dir="/blog/posts" data-api-dir="blog/posts">
-          <div class="skel-grid" aria-hidden="true">
-            <div class="skel-card skel-featured"></div>
-            <div class="skel-card"></div>
-            <div class="skel-card"></div>
-            <div class="skel-card"></div>
-          </div>
-          <noscript>
-            <div class="log-list">
-              <a class="log-row" href="/blog/adios-a-y/"><span class="log-date">2 dic 2026</span><span><strong translate="no">Y termina después de ocho meses</strong><small>El cierre de nuestra red social y lo que sigue.</small></span><span aria-hidden="true">→</span></a>
-              <a class="log-row" href="/blog/pineapple-games-en-pausa/"><span class="log-date">11 nov 2026</span><span><strong>Pineapple Games se queda en pausa</strong><small>El hub sigue abierto, pero no publicaremos juegos nuevos.</small></span><span aria-hidden="true">→</span></a>
-              <a class="log-row" href="/blog/de-school-utilities-a-study-plus/"><span class="log-date">4 oct 2026</span><span><strong>De School Utilities a Study+</strong><small>El cambio de nombre y lo que pasó con las utilidades.</small></span><span aria-hidden="true">→</span></a>
-              <a class="log-row" href="/blog/septiembre-ya-esta-aqui/"><span class="log-date">15 sep 2026</span><span><strong>Septiembre ya está aquí</strong><small>El repaso de proyectos con el que empezó el curso.</small></span><span aria-hidden="true">→</span></a>
-              <a class="log-row" href="/blog/que-estamos-haciendo/"><span class="log-date">12 sep 2026</span><span><strong>Qué estamos haciendo</strong><small>En qué andábamos al empezar el otoño.</small></span><span aria-hidden="true">→</span></a>
-              <a class="log-row" href="/blog/ya-tenemos-web-nueva/"><span class="log-date">12 sep 2026</span><span><strong>Ya tenemos web nueva</strong><small>El estreno de esta web.</small></span><span aria-hidden="true">→</span></a>
-            </div>
-          </noscript>
+        <div class="md-list" data-md-dir="/blog/posts" data-api-dir="blog/posts" data-static-rendered="true">
+          <a class="post-card" data-slug="adios-a-y" href="/blog/adios-a-y/"><span class="post-cover cov-amber has-img" aria-hidden="true"><img class="cov-img" src="/blog/posts/adios-a-y/assets/banner.jpg" alt="" width="1600" height="873" loading="lazy" decoding="async"></span><div class="post-card-body"><span class="post-card-head"><span class="pill">2 dic 2026</span><span class="pill">1 min</span></span><h3>Y termina después de ocho meses</h3><p>Después de ocho meses probando, hemos dado en el clavo: las redes sociales no eran lo nuestro.</p><span class="post-card-more">Leer la entrada →</span></div></a>
+          <a class="post-card" data-slug="pineapple-games-en-pausa" href="/blog/pineapple-games-en-pausa/"><span class="post-cover cov-sunset has-img" aria-hidden="true"><img class="cov-img" src="/blog/posts/pineapple-games-en-pausa/assets/banner.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async"></span><div class="post-card-body"><span class="post-card-head"><span class="pill">11 nov 2026</span><span class="pill">2 min</span></span><h3>Pineapple Games se queda en pausa</h3><p>Pineapple Games se queda en pausa. Quisimos que esto fuera una casa de juegos y hoy reconocemos que elegimos el camino equivocado: toca volver a lo que somos.</p><span class="post-card-more">Leer la entrada →</span></div></a>
+          <a class="post-card" data-slug="de-school-utilities-a-study-plus" href="/blog/de-school-utilities-a-study-plus/"><span class="post-cover cov-amber has-img" aria-hidden="true"><img class="cov-img" src="/blog/posts/de-school-utilities-a-study-plus/assets/banner.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async"></span><div class="post-card-body"><span class="post-card-head"><span class="pill">4 oct 2026</span><span class="pill">3 min</span></span><h3>De School Utilities a Study+</h3><p>Hemos cambiado School Utilities por Study+.</p><span class="post-card-more">Leer la entrada →</span></div></a>
+          <a class="post-card" data-slug="septiembre-ya-esta-aqui" href="/blog/septiembre-ya-esta-aqui/"><span class="post-cover cov-amber has-img" aria-hidden="true"><img class="cov-img" src="/blog/posts/septiembre-ya-esta-aqui/assets/banner.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async"></span><div class="post-card-body"><span class="post-card-head"><span class="pill">15 sep 2026</span><span class="pill">5 min</span></span><h3>Septiembre ya está aquí</h3><p>Se acabó el verano y toca volver a madrugar.</p><span class="post-card-more">Leer la entrada →</span></div></a>
+          <a class="post-card" data-slug="ya-tenemos-web-nueva" href="/blog/ya-tenemos-web-nueva/"><span class="post-cover cov-teal has-img" aria-hidden="true"><img class="cov-img" src="/blog/posts/ya-tenemos-web-nueva/assets/banner.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async"></span><div class="post-card-body"><span class="post-card-head"><span class="pill">12 sep 2026</span><span class="pill">1 min</span></span><h3>Ya tenemos web nueva</h3><p>Pues eso: esta web es la nueva casa de Pineapple. Hecha a mano en HTML y CSS, sin plantillas ni constructores, y subida aquí mismo a GitHub Pages como no podía ser de…</p><span class="post-card-more">Leer la entrada →</span></div></a>
+          <a class="post-card" data-slug="que-estamos-haciendo" href="/blog/que-estamos-haciendo/"><span class="post-cover cov-amber has-img" aria-hidden="true"><img class="cov-img" src="/blog/posts/que-estamos-haciendo/assets/banner.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async"></span><div class="post-card-body"><span class="post-card-head"><span class="pill">12 sep 2026</span><span class="pill">1 min</span></span><h3>Qué estamos haciendo ahora</h3><p>Estado actual de la casa, por si alguien pregunta:</p><span class="post-card-more">Leer la entrada →</span></div></a>
         </div>
       </div>
     </section>
@@ -153,12 +146,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap footer-grid">
       <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
-        <a class="brand" href="/">
-            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
+        <a class="brand" href="/" aria-label="Pineapple — inicio">
+          <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+          <span class="brand-wordmark">
             <span translate="no">Pineapple</span>
+          </span>
         </a>
-        <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
-        Webs y herramientas para clase, en español.</p>
+        <p class="footer-note">Hecho en Valladolid.<br>
+        Herramientas digitales para la enseñanza.</p>
       </div>
 
       <nav class="footer-col" aria-label="Enlaces del sitio">
@@ -170,15 +165,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/comunidad/">Comunidad</a></li>
           <li><a href="/equipo/">Equipo</a></li>
           <li><a href="/contacto/">Contacto</a></li>
-          <li><a href="https://statuspage.incident.io/pineappleva" target="_blank" rel="noopener">Estado del servicio ↗</a></li>
+          <li><a href="/estado/">Estado del servicio</a></li>
+          <li><a href="/terminos/">Términos y condiciones</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Nuestros proyectos">
         <h3>Proyectos</h3>
         <ul>
-          <li><a href="/proyectos/study-plus/">Study+</a></li>
-          <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/proyectos/study-plus/">Study+</a></li>
+        <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/blog/adios-a-y/">Y</a> <span class="footer-tag footer-tag--archived">Cerrado</span></li>
         </ul>
       </nav>
 
@@ -194,8 +191,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> <span translate="no">Pineapple</span> · <span translate="no">Making things a little bit better</span></p>
-      <p>Valladolid, España · Actualizado el 2 de diciembre de 2026</p>
+      <p>© <span id="year">2026</span> <span translate="no">Pineapple VA</span></p>
     </div>
   </footer>
 
@@ -203,7 +199,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="/assets/js/main.js?v=20261202m" defer></script>
-  <script src="/assets/js/blog.js?v=20261202m" defer></script>
+  <script src="/assets/js/main.js?v=20261202w" defer></script>
 </body>
 </html>

@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Genera una página HTML real por entrada del blog.
+"""Genera el índice y las páginas HTML reales del blog.
 
-Lee blog/posts/posts.json y el Markdown de cada entrada, y escribe
-blog/<slug>/index.html a partir de entrada.html. El artículo queda
-también en el HTML (no solo lo pinta JavaScript) y cada URL tiene sus
-metadatos. Ejecutar desde la raíz:
+Lee blog/posts/posts.json y el Markdown, y escribe una lista estática en
+blog.html y blog/index.html, además de blog/<slug>/index.html a partir de
+entrada.html. El contenido, los metadatos y la paginación quedan en HTML,
+sin depender de JavaScript. Ejecutar desde la raíz:
     python3 scripts/build_blog_pages.py
 """
 from pathlib import Path
+from datetime import datetime
+from email.utils import format_datetime
 from html import escape
 import json
 import re
 import unicodedata
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "entrada.html"
@@ -54,6 +57,149 @@ def excerpt_of(md, limit=170):
     cut = text[:limit]
     sp = cut.rfind(" ")
     return (cut[:sp] if sp > 90 else cut).rstrip(",;:.—-") + "…"
+
+
+def cover_class(slug):
+    covers = ("cov-amber", "cov-sunset", "cov-violet", "cov-teal", "cov-blue", "cov-rose")
+    value = 0
+    for char in slug:
+        value = (value * 31 + ord(char)) & 0xFFFFFFFF
+    return covers[value % len(covers)]
+
+
+def reading_minutes(md):
+    words = len(md.strip().split()) or 1
+    return max(1, (words + 90) // 180)
+
+
+def display_date(filename):
+    match = re.match(r"^(\d{4})-(\d{2})-(\d{2})", filename)
+    if not match:
+        return ""
+    months = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+    month = int(match.group(2))
+    return f"{int(match.group(3))} {months[month - 1]} {match.group(1)}" if 1 <= month <= 12 else ""
+
+
+def published_datetime(date_string):
+    date = datetime.strptime(date_string, "%Y-%m-%d")
+    return date.replace(hour=9, tzinfo=ZoneInfo("Europe/Madrid"))
+
+
+def safe_dimension(value, fallback):
+    try:
+        dimension = int(value)
+    except (TypeError, ValueError):
+        return fallback
+    return dimension if 1 <= dimension <= 10000 else fallback
+
+
+def render_blog_index(entries):
+    cards = []
+    prepared = []
+    for entry in entries:
+        slug, filename = entry["slug"], entry["file"]
+        md_path = POSTS / slug / filename
+        if not md_path.exists():
+            continue
+        md = md_path.read_text(encoding="utf-8")
+        prepared.append((entry, md, title_of(md) or slug.replace("-", " ")))
+    prepared.sort(key=lambda item: (item[0]["file"], item[0]["slug"]), reverse=True)
+
+    for entry, md, title in prepared:
+        slug = entry["slug"]
+        banner = entry.get("banner") or ""
+        cover = cover_class(slug) + (" has-img" if banner else "")
+        image = ""
+        if banner:
+            width = safe_dimension(entry.get("banner_w"), 1376)
+            height = safe_dimension(entry.get("banner_h"), 768)
+            image_src = f"/blog/posts/{slug}/assets/{banner}"
+            image = (
+                f'<img class="cov-img" src="{escape(image_src, quote=True)}" alt="" '
+                f'width="{width}" height="{height}" loading="lazy" decoding="async">'
+            )
+        cards.append(
+            f'<a class="post-card" data-slug="{escape(slug, quote=True)}" href="/blog/{escape(slug, quote=True)}/">'
+            f'<span class="post-cover {cover}" aria-hidden="true">{image}</span>'
+            '<div class="post-card-body">'
+            '<span class="post-card-head">'
+            f'<span class="pill">{escape(display_date(entry["file"]))}</span>'
+            f'<span class="pill">{reading_minutes(md)} min</span>'
+            '</span>'
+            f'<h3>{escape(title)}</h3>'
+            f'<p>{escape(excerpt_of(md))}</p>'
+            '<span class="post-card-more">Leer la entrada →</span>'
+            '</div></a>'
+        )
+
+    if not cards:
+        cards.append(
+            '<div class="notice" style="grid-column:1/-1;">'
+            '<h3>Todavía no hay nada por aquí</h3>'
+            '<p>Cuando publiquemos la primera entrada, aparecerá aquí automáticamente.</p>'
+            '</div>'
+        )
+
+    content = "\n          ".join(cards)
+    pattern = re.compile(
+        r'        <div class="md-list" data-md-dir="/blog/posts" data-api-dir="blog/posts"[^>]*>.*?^        </div>',
+        re.S | re.M,
+    )
+    count = f'<span id="mdCount" class="hero-count">{len(prepared)} entradas</span>'
+    for target in (ROOT / "blog.html", ROOT / "blog" / "index.html"):
+        if not target.exists():
+            continue
+        html = target.read_text(encoding="utf-8")
+        replacement = (
+            '        <div class="md-list" data-md-dir="/blog/posts" data-api-dir="blog/posts" data-static-rendered="true">\n'
+            f'          {content}\n'
+            '        </div>'
+        )
+        html, changed = pattern.subn(lambda _match: replacement, html, count=1)
+        if changed != 1:
+            raise SystemExit(f"no encuentro la lista estática de entradas en {target.relative_to(ROOT)}")
+        html, count_changed = re.subn(
+            r'<span id="mdCount" class="hero-count">.*?</span>',
+            count,
+            html,
+            count=1,
+            flags=re.S,
+        )
+        if count_changed != 1:
+            raise SystemExit(f"no encuentro el contador del blog en {target.relative_to(ROOT)}")
+        target.write_text(html, encoding="utf-8")
+        print(f"escrita lista estática en {target.relative_to(ROOT)}")
+
+
+def render_post_pager(entries, current_slug):
+    published = [
+        entry for entry in entries
+        if (POSTS / entry["slug"] / entry["file"]).is_file()
+    ]
+    index = next((i for i, entry in enumerate(published) if entry["slug"] == current_slug), -1)
+    if index < 0:
+        return '<nav class="post-pager" id="postPager" hidden aria-label="Más entradas del blog"></nav>'
+
+    newer = published[index - 1] if index > 0 else None
+    older = published[index + 1] if index < len(published) - 1 else None
+
+    def card(entry, direction, label):
+        md = (POSTS / entry["slug"] / entry["file"]).read_text(encoding="utf-8")
+        title = title_of(md) or entry["slug"].replace("-", " ")
+        href = f'/blog/{escape(entry["slug"], quote=True)}/'
+        return (
+            f'<a class="pager-card {direction}" href="{href}">'
+            f'<span class="dir">{label}</span>'
+            f'<span class="t">{escape(title)}</span></a>'
+        )
+
+    left = card(newer, "prev", "← Más reciente") if newer else "<span></span>"
+    right = card(older, "next", "Más antigua →") if older else "<span></span>"
+    return (
+        '<nav class="post-pager" id="postPager" aria-label="Más entradas del blog">'
+        + left + right + '</nav>'
+    )
 
 
 def heading_id(text, used):
@@ -226,8 +372,14 @@ def replace_once(text, old, new):
 def main():
     template = TEMPLATE.read_text(encoding="utf-8")
     data = json.loads((POSTS / "posts.json").read_text(encoding="utf-8"))
+    entries = sorted(
+        data.get("posts", []),
+        key=lambda entry: (entry.get("file", ""), entry.get("slug", "")),
+        reverse=True,
+    )
+    render_blog_index(entries)
     slugs = set()
-    for entry in data.get("posts", []):
+    for entry in entries:
         slug, filename = entry["slug"], entry["file"]
         md_path = POSTS / slug / filename
         if not md_path.exists():
@@ -238,6 +390,7 @@ def main():
         desc = entry.get("description") or excerpt_of(md) or "Una entrada del blog de Pineapple."
         url = f"{BASE}/blog/{slug}/"
         date = filename[:10]
+        published_at = published_datetime(date).isoformat(timespec="seconds")
         html = template
         if slug == "adios-a-y":
             html = replace_once(html, "<body>", '<body class="post-y">')
@@ -250,7 +403,7 @@ def main():
         html = replace_once(html, '<meta property="og:url" content="https://pineappleva.github.io/blog/">', f'<meta property="og:url" content="{url}">')
         html = replace_once(html, '<meta name="twitter:title" content="Entrada · Blog · Pineapple VA">', f'<meta name="twitter:title" content="{escape(title, quote=True)}">')
         html = replace_once(html, '<meta name="twitter:description" content="Una entrada del blog de Pineapple.">', f'<meta name="twitter:description" content="{escape(desc, quote=True)}">')
-        html = replace_once(html, '<meta property="article:published_time" content="2026-01-01T00:00:00+01:00">', f'<meta property="article:published_time" content="{date}T09:00:00+01:00">')
+        html = replace_once(html, '<meta property="article:published_time" content="2026-01-01T00:00:00+01:00">', f'<meta property="article:published_time" content="{published_at}">')
         image = f"{BASE}/assets/img/og-pineapple.png"
         banner = entry.get("banner", "")
         if banner:
@@ -292,7 +445,16 @@ def main():
         html = replace_once(html, "  <!-- post-jsonld -->", "  " + ld)
         html = replace_once(html, '<meta name="twitter:image" content="https://pineappleva.github.io/assets/img/og-pineapple.png">', f'<meta name="twitter:image" content="{image}">')
         html = replace_once(html, '<h1 id="postTitle">Cargando…</h1>', f'<h1 id="postTitle">{escape(title)}</h1>')
-        html = replace_once(html, '<p class="post-hero-meta" id="postMeta" hidden></p>', f'<p class="post-hero-meta" id="postMeta"><span class="pill">{date}</span></p>')
+        post_meta = (
+            f'<span class="pill">{escape(display_date(filename))}</span>'
+            f'<span class="pill">{reading_minutes(md)} min</span>'
+            '<span class="pill author">Por Pineapple</span>'
+        )
+        html = replace_once(
+            html,
+            '<p class="post-hero-meta" id="postMeta" hidden></p>',
+            f'<p class="post-hero-meta" id="postMeta">{post_meta}</p>',
+        )
         skeleton = re.search(r'          <div class="skel-post".*?          </div>\n', html, re.S)
         if not skeleton:
             raise SystemExit("no encuentro el esqueleto del artículo")
@@ -322,6 +484,19 @@ def main():
         img_alt = escape(entry.get("banner_alt") or title, quote=True) if banner else "Pineapple VA: webs y herramientas para colegios"
         html = replace_once(html, '<meta name="twitter:image:alt" content="Pineapple VA: webs y herramientas para colegios">', f'<meta name="twitter:image:alt" content="{img_alt}">')
         html = html.replace('data-md-dir="/blog/posts" data-api-dir="blog/posts"', f'data-md-dir="/blog/posts" data-api-dir="blog/posts" data-static-post="{slug}"', 1)
+        html = replace_once(
+            html,
+            '<nav class="post-pager" id="postPager" hidden aria-label="Más entradas del blog"></nav>',
+            render_post_pager(entries, slug),
+        )
+        html, removed = re.subn(
+            r'  <script src="/assets/js/blog\.js(?:\?v=[^"]*)?" defer></script>\n',
+            "",
+            html,
+            count=1,
+        )
+        if removed != 1:
+            raise SystemExit(f"no encuentro el script dinámico de blog en la plantilla de {slug}")
         out = ROOT / "blog" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
@@ -339,10 +514,10 @@ def main():
         title = title_of(md) or slug.replace("-", " ")
         desc = excerpt_of(md, limit=220) or ""
         date = filename[:10]
-        items.append((date, title, desc, f"{BASE}/blog/{slug}/"))
+        items.append((date, slug, title, desc, f"{BASE}/blog/{slug}/"))
     items.sort(reverse=True)
     def rfc822(d):
-        return f"{d}T09:00:00+01:00"
+        return format_datetime(published_datetime(d))
     feed = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -354,7 +529,7 @@ def main():
         f"    <lastBuildDate>{rfc822(items[0][0])}</lastBuildDate>" if items else "",
         f'    <atom:link href="{BASE}/blog/feed.xml" rel="self" type="application/rss+xml"/>',
     ]
-    for date, title, desc, url in items:
+    for date, _slug, title, desc, url in items:
         feed += [
             "    <item>",
             f"      <title>{escape(title)}</title>",

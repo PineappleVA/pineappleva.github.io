@@ -55,7 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261202m">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202w">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +64,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {
         "@type": "Question",
         "name": "¿Qué es Pineapple VA?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Un equipo de Valladolid (España) que hace Study+, la web de estudio del Safa-Grial, y Better Discovery, una galería de creaciones HTML." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Un equipo de Valladolid (España) que hace Study+ y Better Discovery, una galería de creaciones HTML." }
       },
       {
         "@type": "Question",
@@ -74,7 +74,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {
         "@type": "Question",
         "name": "¿Mi colegio puede usar Study+?",
-        "acceptedAnswer": { "@type": "Answer", "text": "De momento solo está disponible en el Safa-Grial. Si se abre a más centros, lo diremos en el blog." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Por ahora Study+ funciona en un centro piloto. Si se abre a más centros, lo diremos en el blog." }
       }
     ]
   }
@@ -93,13 +93,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
-            <span translate="no">Pineapple</span>
+        <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+        <span class="brand-wordmark">
+          <span translate="no">Pineapple</span>
+          <small>Making things a little bit better</small>
+        </span>
       </a>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="/">Inicio</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li class="dropdown">
             <button type="button" class="drop-btn" aria-expanded="false" aria-controls="infoMenu">
@@ -107,7 +111,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <ul id="infoMenu" class="dropdown-menu" hidden>
-              <li><a href="/proyectos/">Proyectos</a></li>
               <li><a href="/comunidad/">Comunidad</a></li>
               <li><a href="/equipo/">Equipo</a></li>
               <li><a href="/contacto/" aria-current="page">Contacto</a></li>
@@ -230,7 +233,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </details>
           <details>
             <summary>¿Mi colegio puede usar Study+?</summary>
-            <p>De momento no: solo está disponible en el Safa-Grial y todavía no hemos centrado
+            <p>De momento no: Study+ funciona en un centro piloto y todavía no hemos centrado
             el producto en otros colegios. Si eso cambia, lo contaremos en el blog.</p>
           </details>
         </div>
@@ -244,12 +247,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap footer-grid">
       <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
-        <a class="brand" href="/">
-            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
+        <a class="brand" href="/" aria-label="Pineapple — inicio">
+          <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+          <span class="brand-wordmark">
             <span translate="no">Pineapple</span>
+          </span>
         </a>
-        <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
-        Webs y herramientas para clase, en español.</p>
+        <p class="footer-note">Hecho en Valladolid.<br>
+        Herramientas digitales para la enseñanza.</p>
       </div>
 
       <nav class="footer-col" aria-label="Enlaces del sitio">
@@ -261,15 +266,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/comunidad/">Comunidad</a></li>
           <li><a href="/equipo/">Equipo</a></li>
           <li><a href="/contacto/">Contacto</a></li>
-          <li><a href="https://statuspage.incident.io/pineappleva" target="_blank" rel="noopener">Estado del servicio ↗</a></li>
+          <li><a href="/estado/">Estado del servicio</a></li>
+          <li><a href="/terminos/">Términos y condiciones</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Nuestros proyectos">
         <h3>Proyectos</h3>
         <ul>
-          <li><a href="/proyectos/study-plus/">Study+</a></li>
-          <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/proyectos/study-plus/">Study+</a></li>
+        <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/blog/adios-a-y/">Y</a> <span class="footer-tag footer-tag--archived">Cerrado</span></li>
         </ul>
       </nav>
 
@@ -285,8 +292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> <span translate="no">Pineapple</span> · <span translate="no">Making things a little bit better</span></p>
-      <p>Valladolid, España · Actualizado el 2 de diciembre de 2026</p>
+      <p>© <span id="year">2026</span> <span translate="no">Pineapple VA</span></p>
     </div>
   </footer>
 
@@ -294,6 +300,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="/assets/js/main.js?v=20261202m" defer></script>
+  <script src="/assets/js/main.js?v=20261202w" defer></script>
 </body>
 </html>

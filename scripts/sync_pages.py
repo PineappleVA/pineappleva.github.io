@@ -10,8 +10,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261202m"
-PAGES = ["blog", "proyectos", "comunidad", "equipo", "contacto"]
+VERSION = "20261202w"
+PAGES = ["blog", "proyectos", "comunidad", "equipo", "contacto", "estado", "terminos"]
 
 index = (ROOT / "index.html").read_text(encoding="utf-8")
 header = re.search(r'  <header class="site-header">.*?</header>', index, re.S).group(0)
@@ -47,6 +47,7 @@ for page in PAGES:
     html = re.sub(r'/assets/css/style\.css\?v=[^"\']+', f'/assets/css/style.css?v={VERSION}', html)
     html = re.sub(r'/assets/js/main\.js\?v=[^"\']+', f'/assets/js/main.js?v={VERSION}', html)
     html = re.sub(r'/assets/js/blog\.js(\?v=[^"\']+)?', f'/assets/js/blog.js?v={VERSION}', html)
+    html = re.sub(r'/assets/js/status\.js(\?v=[^"\']+)?', f'/assets/js/status.js?v={VERSION}', html)
 
     html = re.sub(r'  <header class="site-header">.*?</header>', current(page), html, count=1, flags=re.S)
     html = re.sub(r'  <footer class="site-footer">.*?</footer>', footer, html, count=1, flags=re.S)
@@ -57,13 +58,41 @@ for page in PAGES:
     target.write_text(html, encoding="utf-8")
     print(f"sincronizada {page}.html → {page}/index.html")
 
-# 404: mismo pie y tema (conserva su cabecera y su mensaje).
-p404 = ROOT / "404.html"
-if p404.exists():
-    html = p404.read_text(encoding="utf-8")
+# Plantilla de cada entrada: mantiene la navegación y el pie compartidos.
+entry = ROOT / "entrada.html"
+if entry.exists():
+    html = entry.read_text(encoding="utf-8")
+    html = re.sub(r'  <script>\s*/\* Tema:.*?</script>\n', '', html, flags=re.S)
+    html = html.replace('  <link rel="stylesheet" href="/assets/css/style.css', theme + '\n  <link rel="stylesheet" href="/assets/css/style.css', 1)
+    html = re.sub(r'  <header class="site-header">.*?</header>', current("blog"), html, count=1, flags=re.S)
     html = re.sub(r'  <footer class="site-footer">.*?</footer>', footer, html, count=1, flags=re.S)
     html = re.sub(r'/assets/css/style\.css\?v=[^"\']+', f'/assets/css/style.css?v={VERSION}', html)
     html = re.sub(r'/assets/js/main\.js\?v=[^"\']+', f'/assets/js/main.js?v={VERSION}', html)
-    html = html.replace('<li><span>Study+ · Próximamente</span></li>', '<li><a href="/proyectos/study-plus/">Study+ · Solo Safa-Grial</a></li>')
+    html = re.sub(r'/assets/js/blog\.js(\?v=[^"\']+)?', f'/assets/js/blog.js?v={VERSION}', html)
+    entry.write_text(html, encoding="utf-8")
+    print("sincronizada entrada.html")
+
+# Fichas de producto: navegación y pie iguales al resto del sitio.
+for slug in ("study-plus", "better-discovery"):
+    product = ROOT / "proyectos" / slug / "index.html"
+    if not product.exists():
+        continue
+    html = product.read_text(encoding="utf-8")
+    html = re.sub(r'  <header class="site-header">.*?</header>', current("proyectos"), html, count=1, flags=re.S)
+    html = re.sub(r'  <footer class="site-footer">.*?</footer>', footer, html, count=1, flags=re.S)
+    html = re.sub(r'/assets/css/style\.css\?v=[^"\']+', f'/assets/css/style.css?v={VERSION}', html)
+    html = re.sub(r'/assets/js/main\.js\?v=[^"\']+', f'/assets/js/main.js?v={VERSION}', html)
+    product.write_text(html, encoding="utf-8")
+    print(f"sincronizada ficha de proyecto: {slug}")
+
+# 404: cabecera común, sin página activa, y el mismo pie.
+p404 = ROOT / "404.html"
+if p404.exists():
+    html = p404.read_text(encoding="utf-8")
+    html = re.sub(r'  <header class="site-header">.*?</header>', header, html, count=1, flags=re.S)
+    html = re.sub(r'  <footer class="site-footer">.*?</footer>', footer, html, count=1, flags=re.S)
+    html = re.sub(r'/assets/css/style\.css\?v=[^"\']+', f'/assets/css/style.css?v={VERSION}', html)
+    html = re.sub(r'/assets/js/main\.js\?v=[^"\']+', f'/assets/js/main.js?v={VERSION}', html)
+    html = html.replace('<li><span>Study+ · Próximamente</span></li>', '<li><a href="/proyectos/study-plus/">Study+ · Centro piloto</a></li>')
     p404.write_text(html, encoding="utf-8")
     print("sincronizada 404.html")

@@ -255,16 +255,42 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* ---------- Compartir en artículos estáticos ---------- */
+  var staticPost = document.querySelector('#mdPost[data-static-post]');
+  var shareButton = staticPost && document.getElementById('shareBtn');
+  if (shareButton) {
+    shareButton.addEventListener('click', function () {
+      var slug = staticPost.getAttribute('data-static-post');
+      var url = location.origin + '/blog/' + encodeURIComponent(slug) + '/';
+      function copied() {
+        var previous = shareButton.textContent;
+        shareButton.textContent = '¡Copiado!';
+        window.setTimeout(function () { shareButton.textContent = previous; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(copied, function () { window.prompt('Copia el enlace:', url); });
+      } else {
+        window.prompt('Copia el enlace:', url);
+      }
+    });
+  }
+
   /* ---------- Sombra/borde del header + volver arriba ---------- */
   var header = document.querySelector('.site-header');
   var toTop = document.getElementById('toTop');
 
-  function onScroll() {
+  var scrollFrame = 0;
+  function updateScrollState() {
+    scrollFrame = 0;
     var y = window.scrollY || document.documentElement.scrollTop;
     if (header) header.classList.toggle('scrolled', y > 8);
     if (toTop) toTop.classList.toggle('show', y > 480);
   }
-  onScroll();
+  function onScroll() {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(updateScrollState);
+  }
+  updateScrollState();
   window.addEventListener('scroll', onScroll, { passive: true });
 
   if (toTop) {
@@ -351,54 +377,74 @@
     });
   }
 
-  /* ---------- Palabra que cambia en la portada ---------- */
+  /* ---------- Rotación de palabras: cambia solo la última línea ---------- */
   var rotor = document.querySelector('[data-rotor]');
   if (rotor) {
     var words = String(rotor.getAttribute('data-rotor') || '').split('|').filter(Boolean);
-    var first = rotor.querySelector('.rotor-word');
-    if (words.length > 1 && first) {
-      var sr = document.getElementById('rotorSr');
-      var sizer = document.createElement('span');
-      sizer.className = 'rotor-sizer';
-      sizer.setAttribute('aria-hidden', 'true');
-      sizer.textContent = first.textContent;
-      rotor.insertBefore(sizer, first);
-
-      words.forEach(function (word) {
-        if (rotor.querySelector('.rotor-word[data-word="' + word + '"]')) return;
-        var span = document.createElement('span');
+    var original = Array.prototype.slice.call(rotor.querySelectorAll('.rotor-word'));
+    var all = words.map(function (word) {
+      var span = original.find(function (item) { return item.textContent.trim() === word; });
+      if (!span) {
+        span = document.createElement('span');
         span.className = 'rotor-word';
-        span.setAttribute('data-word', word);
-        span.setAttribute('aria-hidden', 'true');
         span.textContent = word;
         rotor.appendChild(span);
-      });
-
-      var all = Array.prototype.slice.call(rotor.querySelectorAll('.rotor-word'));
-      all.forEach(function (w) { w.setAttribute('aria-hidden', 'true'); });
-      var active = 0;
-
-      function setWidth(word) {
-        sizer.textContent = word;
-        rotor.style.width = sizer.getBoundingClientRect().width + 'px';
       }
-      setWidth(all[0].textContent);
+      span.setAttribute('data-word', word);
+      span.setAttribute('aria-hidden', 'true');
+      return span;
+    });
+
+    if (all.length > 1) {
+      var active = Math.max(0, all.findIndex(function (word) { return word.classList.contains('is-on'); }));
+      var measure = document.createElement('span');
+      measure.className = 'rotor-sizer';
+      measure.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(measure);
       rotor.classList.add('is-js');
 
-      function refresh() { setWidth(all[active].textContent); }
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-      window.addEventListener('resize', refresh);
+      function refreshWidth() {
+        var font = getComputedStyle(rotor);
+        measure.style.font = font.font;
+        measure.style.letterSpacing = font.letterSpacing;
+        measure.textContent = all[active].textContent;
+        rotor.style.width = Math.ceil(measure.getBoundingClientRect().width * 100) / 100 + 'px';
+      }
+      function setWidth(word) {
+        measure.textContent = word;
+        rotor.style.width = Math.ceil(measure.getBoundingClientRect().width * 100) / 100 + 'px';
+      }
+      function paint(next) {
+        all[active].classList.remove('is-on');
+        active = (next + all.length) % all.length;
+        setWidth(all[active].textContent);
+        all[active].classList.add('is-on');
+      }
+
+      all.forEach(function (word, index) { word.classList.toggle('is-on', index === active); });
+      refreshWidth();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshWidth);
+      if ('ResizeObserver' in window) new ResizeObserver(refreshWidth).observe(rotor.parentElement);
+      else window.addEventListener('resize', refreshWidth, { passive: true });
 
       if (!reduceMotion) {
-        setInterval(function () {
-          all[active].classList.remove('is-on');
-          active = (active + 1) % all.length;
-          setWidth(all[active].textContent);
-          all[active].classList.add('is-on');
-          if (sr) sr.textContent = all[active].textContent;
-        }, 3600);
+        var timer = null;
+        var inView = true;
+        function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+        function tick() {
+          stop();
+          if (!inView || document.hidden) return;
+          timer = setTimeout(function () { paint(active + 1); tick(); }, 6500);
+        }
+        if ('IntersectionObserver' in window) {
+          inView = false;
+          new IntersectionObserver(function (entries) {
+            inView = entries.some(function (entry) { return entry.isIntersecting; });
+            if (inView) tick(); else stop();
+          }, { threshold: 0.15 }).observe(rotor);
+        } else tick();
+        document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else tick(); });
       }
     }
   }
-
 })();

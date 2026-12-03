@@ -18,11 +18,15 @@ on:
     paths:
       - "blog/posts/**"
       - "entrada.html"
+      - "index.html"
+      - "404.html"
       - "proyectos.html"
       - "comunidad.html"
       - "equipo.html"
       - "contacto.html"
       - "blog.html"
+      - "estado.html"
+      - "terminos.html"
       - "scripts/build_blog_pages.py"
       - "scripts/sync_pages.py"
   workflow_dispatch:
@@ -36,19 +40,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generar páginas estáticas con URL limpia (200 real)
+      - name: Sincronizar la cabecera compartida y generar páginas del blog
         run: |
           set -e
-          # una página por entrada, con el artículo y sus metadatos en el HTML
-          python3 scripts/build_blog_pages.py
-          # cabecera, pie, tema y copias limpias de las páginas principales
+          # La plantilla de entrada recibe la cabecera actual antes de generar los HTML.
           python3 scripts/sync_pages.py
+          # Cada entrada queda en una carpeta con su contenido y sus metadatos.
+          python3 scripts/build_blog_pages.py
 
       - name: Commit (sin re-disparar el workflow)
         run: |
           git config user.name "pineapple-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog proyectos comunidad equipo contacto scripts
+          git add blog proyectos comunidad equipo contacto estado terminos scripts blog.html proyectos.html comunidad.html equipo.html contacto.html estado.html terminos.html index.html entrada.html 404.html
           if git diff --cached --quiet; then
             echo "Sin cambios: las páginas ya estaban generadas."
             exit 0

@@ -52,7 +52,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       var path = location.pathname.replace(/\/+$/, "") || "/";
       if (path === "/juegos") { location.replace("https://pineappleva.github.io/Games/"); return; }
       var mPost = path.match(/^\/blog\/([A-Za-z0-9\-]+)$/);
-      var mPage = path.match(/^\/(proyectos|blog|comunidad|equipo|contacto)$/);
+      var mPage = path.match(/^\/(proyectos|blog|comunidad|equipo|contacto|estado|terminos)$/);
       if (!mPost && !mPage) return;
       var root = document.documentElement;
       root.setAttribute("data-routing", "");
@@ -69,7 +69,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       setTimeout(function () { root.removeAttribute("data-routing"); }, 6000);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261202m">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202w">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -82,21 +82,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
-            <span translate="no">Pineapple</span>
+        <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+        <span class="brand-wordmark">
+          <span translate="no">Pineapple</span>
+          <small>Making things a little bit better</small>
+        </span>
       </a>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="/">Inicio</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li class="dropdown">
-            <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="infoMenu">
               Información
               <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <ul class="dropdown-menu" hidden>
-              <li><a href="/proyectos/">Proyectos</a></li>
+            <ul id="infoMenu" class="dropdown-menu" hidden>
               <li><a href="/comunidad/">Comunidad</a></li>
               <li><a href="/equipo/">Equipo</a></li>
               <li><a href="/contacto/">Contacto</a></li>
@@ -137,12 +140,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap footer-grid">
       <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
-        <a class="brand" href="/">
-            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
+        <a class="brand" href="/" aria-label="Pineapple — inicio">
+          <img src="/assets/img/pineapple.png" alt="" width="38" height="38" decoding="async">
+          <span class="brand-wordmark">
             <span translate="no">Pineapple</span>
+          </span>
         </a>
-        <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
-        Webs y herramientas para clase, en español.</p>
+        <p class="footer-note">Hecho en Valladolid.<br>
+        Herramientas digitales para la enseñanza.</p>
       </div>
 
       <nav class="footer-col" aria-label="Enlaces del sitio">
@@ -154,15 +159,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/comunidad/">Comunidad</a></li>
           <li><a href="/equipo/">Equipo</a></li>
           <li><a href="/contacto/">Contacto</a></li>
-          <li><a href="https://statuspage.incident.io/pineappleva" target="_blank" rel="noopener">Estado del servicio ↗</a></li>
+          <li><a href="/estado/">Estado del servicio</a></li>
+          <li><a href="/terminos/">Términos y condiciones</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Nuestros proyectos">
         <h3>Proyectos</h3>
         <ul>
-          <li><a href="/proyectos/study-plus/">Study+</a></li>
-          <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/proyectos/study-plus/">Study+</a></li>
+        <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">Próximamente</span></li>
+        <li><a href="/blog/adios-a-y/">Y</a> <span class="footer-tag footer-tag--archived">Cerrado</span></li>
         </ul>
       </nav>
 
@@ -178,12 +185,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> <span translate="no">Pineapple</span> · <span translate="no">Making things a little bit better</span></p>
-      <p>Valladolid, España · Actualizado el 2 de diciembre de 2026</p>
+      <p>© <span id="year">2026</span> <span translate="no">Pineapple VA</span></p>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=20261202m" defer></script>
+  <script src="/assets/js/main.js?v=20261202w" defer></script>
   <script>
   /* ============================================================
      Enrutador de URLs limpias (GitHub Pages)
@@ -205,7 +211,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     /* (/juegos ya se redirige arriba, antes de pintar) */
 
     var mPost = path.match(/^\/blog\/([A-Za-z0-9\-]+)$/);
-    var mPage = path.match(/^\/(proyectos|blog|comunidad|equipo|contacto)$/);
+    var mPage = path.match(/^\/(proyectos|blog|comunidad|equipo|contacto|estado|terminos)$/);
 
     if (mPost) {
       target = { src: "/entrada.html", url: path + location.search + location.hash };
