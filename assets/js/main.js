@@ -14,7 +14,7 @@
 
   /* ---------- Tema claro/oscuro ----------
      El tema se aplica antes de pintar con el script inline del <head>
-     (claro por defecto; localStorage 'pa-theme' recuerda la elección).
+     (oscuro de marca; localStorage 'pa-theme' recuerda la elección).
      Aquí solo está el botón que alterna y guarda. */
   var themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
@@ -27,7 +27,7 @@
       themeToggle.setAttribute('aria-label', next === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
       try { localStorage.setItem('pa-theme', next); } catch (e) {}
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', next === 'light' ? '#f7f6f2' : '#0b0b09');
+      if (meta) meta.setAttribute('content', next === 'light' ? '#fbfbfa' : '#131007');
     });
   }
 
@@ -54,6 +54,10 @@
     document.body.classList.toggle('nav-open', open);
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    if (open && window.innerWidth <= 820) {
+      var firstLink = siteNav.querySelector('a[href]');
+      if (firstLink) setTimeout(function () { firstLink.focus(); }, 30);
+    }
   }
 
   if (navToggle && siteNav) {
@@ -64,9 +68,26 @@
       if (e.target && e.target.closest && e.target.closest('a')) setNav(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+      if (!siteNav.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         setNav(false);
         navToggle.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      /* Mantiene el foco dentro de la cabecera mientras la hoja está abierta. */
+      var focusables = navToggle.closest('.site-header').querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      var list = Array.prototype.filter.call(focusables, function (el) {
+        return el.offsetParent !== null || el === navToggle;
+      });
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
       }
     });
     /* Al pasar a escritorio, el overlay no debe quedarse abierto. */
@@ -300,6 +321,16 @@
     }
   }
 
+  /* ---------- Enlaces externos ----------
+     Añade al lector de pantalla el aviso de pestaña nueva. */
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+    if (a.querySelector('.sr-only')) return;
+    var span = document.createElement('span');
+    span.className = 'sr-only';
+    span.textContent = ' (se abre en una pestaña nueva)';
+    a.appendChild(span);
+  });
+
   /* ---------- Formulario de contacto → mailto ---------- */
   var form = document.getElementById('contactForm');
   if (form) {
@@ -307,12 +338,16 @@
       e.preventDefault();
       var name = (form.elements['nombre'] || {}).value || '';
       var topic = (form.elements['tema'] || {}).value || 'Consulta';
-      var msg = (form.elements['mensaje'] || {}).value || '';
+      var msg = ((form.elements['mensaje'] || {}).value || '').trim();
       var subject = '[web] ' + topic + ' — ' + (name || 'sin nombre');
       var body = 'Hola Pineapple:\n\n' + msg + '\n\n— ' + (name || 'anónimo');
       location.href = 'mailto:pineapplevacorp@gmail.com' +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
+      var status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Hemos abierto tu aplicación de correo con el mensaje preparado. Si no se abre, escribe a pineapplevacorp@gmail.com.';
+      }
     });
   }
 })();

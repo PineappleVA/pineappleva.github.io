@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <title>404 · Página no encontrada · Pineapple VA</title>
   <meta name="description" content="Esta página no existe, pero Pineapple sigue en pie.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#131007">
 
   <!-- Rutas ABSOLUTAS a propósito: esta página también se sirve en rutas
        limpias (/proyectos, /blog/<slug>) y las relativas se romperían. -->
@@ -22,14 +22,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="manifest" href="/site.webmanifest">
   <meta name="color-scheme" content="light dark">
   <script>
-    /* Tema: claro por defecto; solo se recuerda la elección del usuario. */
+    /* Tema: oscuro de marca; respeta la preferencia clara. */
     (function () {
       var t = null;
       try { t = localStorage.getItem('pa-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'light';
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#f7f6f2' : '#0b0b09');
+      if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
     })();
   </script>
   <!-- Rutas limpias: se resuelven ANTES de pintar.
@@ -65,14 +67,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       setTimeout(function () { root.removeAttribute("data-routing"); }, 6000);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261202g">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202j">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM"
+<noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
@@ -81,7 +80,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-        <span translate="no">Pineapple</span>
+            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
+            <span translate="no">Pineapple</span>
       </a>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
@@ -133,8 +133,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
+      <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
         <a class="brand" href="/">
+            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
             <span translate="no">Pineapple</span>
         </a>
         <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
@@ -158,7 +160,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Proyectos</h3>
         <ul>
           <li><a href="/proyectos/study-plus/">Study+</a></li>
-          <li><a href="/proyectos/better-discovery/">Better Discovery</a></li>
+          <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">exploración</span></li>
         </ul>
       </nav>
 
@@ -179,7 +181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=20261202g" defer></script>
+  <script src="/assets/js/main.js?v=20261202j" defer></script>
   <script>
   /* ============================================================
      Enrutador de URLs limpias (GitHub Pages)

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog de Pineapple VA</title>
+    <link>https://pineappleva.github.io/blog/</link>
+    <description>Cambios, decisiones y cierres de Pineapple VA, contados con fechas.</description>
+    <language>es-ES</language>
+    <lastBuildDate>2026-12-02T09:00:00+01:00</lastBuildDate>
+    <atom:link href="https://pineappleva.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>𝕐 termina después de ocho meses</title>
+      <link>https://pineappleva.github.io/blog/adios-a-y/</link>
+      <guid isPermaLink="true">https://pineappleva.github.io/blog/adios-a-y/</guid>
+      <pubDate>2026-12-02T09:00:00+01:00</pubDate>
+      <description>Después de ocho meses probando, hemos dado en el clavo: las redes sociales no eran lo nuestro.</description>
+    </item>
+    <item>
+      <title>Pineapple Games se queda en pausa</title>
+      <link>https://pineappleva.github.io/blog/pineapple-games-en-pausa/</link>
+      <guid isPermaLink="true">https://pineappleva.github.io/blog/pineapple-games-en-pausa/</guid>
+      <pubDate>2026-11-11T09:00:00+01:00</pubDate>
+      <description>Pineapple Games se queda en pausa. Quisimos que esto fuera una casa de juegos y hoy reconocemos que elegimos el camino equivocado: toca volver a lo que somos.</description>
+    </item>
+    <item>
+      <title>De School Utilities a Study+</title>
+      <link>https://pineappleva.github.io/blog/de-school-utilities-a-study-plus/</link>
+      <guid isPermaLink="true">https://pineappleva.github.io/blog/de-school-utilities-a-study-plus/</guid>
+      <pubDate>2026-10-04T09:00:00+01:00</pubDate>
+      <description>Hemos cambiado School Utilities por Study+.</description>
+    </item>
+    <item>
+      <title>Septiembre ya está aquí</title>
+      <link>https://pineappleva.github.io/blog/septiembre-ya-esta-aqui/</link>
+      <guid isPermaLink="true">https://pineappleva.github.io/blog/septiembre-ya-esta-aqui/</guid>
+      <pubDate>2026-09-15T09:00:00+01:00</pubDate>
+      <description>Se acabó el verano y toca volver a madrugar.</description>
+    </item>
+    <item>
+      <title>Ya tenemos web nueva</title>
+      <link>https://pineappleva.github.io/blog/ya-tenemos-web-nueva/</link>
+      <guid isPermaLink="true">https://pineappleva.github.io/blog/ya-tenemos-web-nueva/</guid>
+      <pubDate>2026-09-12T09:00:00+01:00</pubDate>
+      <description>Pues eso: esta web es la nueva casa de Pineapple. Hecha a mano en HTML y CSS, sin plantillas ni constructores, y subida aquí mismo a GitHub Pages como no podía ser de otra forma.</description>
+    </item>
+    <item>
+      <title>Qué estamos haciendo ahora</title>
+      <link>https://pineappleva.github.io/blog/que-estamos-haciendo/</link>
+      <guid isPermaLink="true">https://pineappleva.github.io/blog/que-estamos-haciendo/</guid>
+      <pubDate>2026-09-12T09:00:00+01:00</pubDate>
+      <description>Estado actual de la casa, por si alguien pregunta:</description>
+    </item>
+  </channel>
+</rss>

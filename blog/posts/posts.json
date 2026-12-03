@@ -6,32 +6,38 @@
       "banner": "banner.jpg",
       "banner_alt": "Una burbuja de conversación de papel negro, doblada y cerrada, sobre papel crema; a su lado queda un pequeño cuadrado ámbar.",
       "banner_w": 1600,
-      "banner_h": 873
+      "banner_h": 873,
+      "description": "Ocho meses después, 𝕐 cierra. Qué pasa con el proyecto, qué aprendimos y por qué volvemos a las herramientas para clase."
     },
     {
       "slug": "pineapple-games-en-pausa",
       "file": "2026-11-11.md",
-      "banner": ""
+      "banner": "",
+      "description": "Pineapple Games se queda en pausa: el hub sigue abierto, pero dejamos de publicar juegos nuevos. Contamos por qué y qué sigue en marcha."
     },
     {
       "slug": "de-school-utilities-a-study-plus",
       "file": "2026-10-04.md",
-      "banner": ""
+      "banner": "",
+      "description": "School Utilities pasa a llamarse Study+. El cambio de nombre, lo que pasó con las utilidades y por qué ahora es una web de estudio."
     },
     {
       "slug": "septiembre-ya-esta-aqui",
       "file": "2026-09-15.md",
-      "banner": ""
+      "banner": "",
+      "description": "El repaso del curso: Study+, la web nueva y los proyectos que seguían en marcha al empezar septiembre."
     },
     {
       "slug": "que-estamos-haciendo",
       "file": "2026-09-12.md",
-      "banner": ""
+      "banner": "",
+      "description": "En qué andábamos al empezar el otoño: Study+, la web nueva y lo que quedaba por hacer en Pineapple."
     },
     {
       "slug": "ya-tenemos-web-nueva",
       "file": "2026-09-12.md",
-      "banner": ""
+      "banner": "",
+      "description": "La web nueva de Pineapple: qué cambia, cómo está hecha y por qué el blog y los proyectos viven ahora aquí."
     }
   ]
 }

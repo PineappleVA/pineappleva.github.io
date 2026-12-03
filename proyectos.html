@@ -11,20 +11,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Proyectos · Pineapple VA</title>
-  <meta name="description" content="Study+ y Better Discovery: qué hace cada proyecto, quién puede usarlo y cómo acceder.">
+  <title>Proyectos · Study+ y exploraciones · Pineapple VA</title>
+  <meta name="description" content="Study+ es la web de estudio que usamos en el Safa-Grial. También contamos en qué quedaron nuestras exploraciones.">
   <meta name="author" content="Pineapple VA">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#131007">
+  <link rel="alternate" type="application/rss+xml" title="Blog de Pineapple VA" href="/blog/feed.xml">
   <link rel="canonical" href="https://pineappleva.github.io/proyectos/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pineapple VA">
-  <meta property="og:title" content="Proyectos · Pineapple VA">
-  <meta property="og:description" content="Los dos proyectos activos de Pineapple, con acceso y precio.">
+  <meta property="og:title" content="Proyectos · Study+ y exploraciones · Pineapple VA">
+  <meta property="og:description" content="Study+ y las exploraciones de Pineapple VA, contadas sin adornos.">
   <meta property="og:url" content="https://pineappleva.github.io/proyectos/">
-  <meta property="og:image" content="https://pineappleva.github.io/assets/img/icon-512.png">
+  <meta property="og:image" content="https://pineappleva.github.io/assets/img/og-pineapple.png">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@pineapplevacorp">
+  <meta name="twitter:title" content="Proyectos · Study+ y exploraciones · Pineapple VA">
+  <meta name="twitter:description" content="Study+ es la web de estudio que usamos en el Safa-Grial. También contamos en qué quedaron nuestras exploraciones.">
+  <meta name="twitter:image:alt" content="Pineapple VA: webs y herramientas para colegios">
+  <meta name="twitter:image" content="https://pineappleva.github.io/assets/img/og-pineapple.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pineapple VA: webs y herramientas para colegios">
 
   <link rel="icon" type="image/png" href="/assets/img/pineapple.png">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
@@ -35,25 +44,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     (function () {
       var t = null;
       try { t = localStorage.getItem('pa-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'light';
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#f7f6f2' : '#0b0b09');
+      if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261202g">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202j">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://pineappleva.github.io/"},{"@type":"ListItem","position":2,"name":"Proyectos","item":"https://pineappleva.github.io/proyectos/"}]},{"@type":"CollectionPage","@id":"https://pineappleva.github.io/proyectos/#page","url":"https://pineappleva.github.io/proyectos/","name":"Proyectos","description":"Study+ es la web de estudio que usamos en el Safa-Grial. También contamos en qué quedaron nuestras exploraciones.","inLanguage":"es","about":[{"@type":"SoftwareApplication","name":"Study+","url":"https://pineappleva.github.io/proyectos/study-plus/"}]}]}</script>
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-        <span translate="no">Pineapple</span>
+            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
+            <span translate="no">Pineapple</span>
       </a>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
@@ -61,11 +71,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="/">Inicio</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li class="dropdown">
-            <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="infoMenu">
               Información
               <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <ul class="dropdown-menu" hidden>
+            <ul id="infoMenu" class="dropdown-menu" hidden>
               <li><a href="/proyectos/" aria-current="page">Proyectos</a></li>
               <li><a href="/comunidad/">Comunidad</a></li>
               <li><a href="/equipo/">Equipo</a></li>
@@ -95,15 +105,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="wrap">
         <p class="kicker">Lo que hemos hecho</p>
         <h1>Proyectos</h1>
-        <p class="sub">Dos proyectos activos. Qué hace cada uno y cómo se accede.</p>
+        <p class="sub">Study+ es el proyecto en el que trabajamos. Better Discovery quedó en una exploración y no es un producto cerrado.</p>
       </div>
     </section>
 
     <section class="section section--tight">
       <div class="wrap">
         <div class="work-head">
-          <h2>Índice</h2>
-          <span class="mono">02 proyectos</span>
+          <h2>En marcha</h2>
+          <span class="mono">01 activo · 01 exploración</span>
         </div>
 
         <div class="project-list">
@@ -120,16 +130,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </a>
 
 
-          <a class="project-row" href="/proyectos/better-discovery/">
-            <span class="project-num">02</span>
+        </div>
+
+        <div class="explorations" data-reveal>
+          <h2 class="explore-title">Exploraciones</h2>
+          <a class="explore-row" href="/proyectos/better-discovery/">
             <span>
-              <span class="project-name" translate="no">Better Discovery</span>
-              <span class="project-desc">Galería para publicar creaciones HTML y descubrir las de otras personas.</span>
+              <strong translate="no">Better Discovery</strong>
+              <small>Galería para compartir creaciones HTML. Probamos el concepto y lo aparcamos: no hay producto definitivo.</small>
             </span>
-            <span class="project-side">
-              <span class="badge ok">Galería abierta</span>
-              <span class="project-arrow" aria-hidden="true">→</span>
-            </span>
+            <span class="badge closed">Sin fecha</span>
           </a>
         </div>
       </div>
@@ -150,8 +160,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
+      <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
         <a class="brand" href="/">
+            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
             <span translate="no">Pineapple</span>
         </a>
         <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
@@ -175,7 +187,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <h3>Proyectos</h3>
         <ul>
           <li><a href="/proyectos/study-plus/">Study+</a></li>
-          <li><a href="/proyectos/better-discovery/">Better Discovery</a></li>
+          <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">exploración</span></li>
         </ul>
       </nav>
 
@@ -200,6 +212,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="/assets/js/main.js?v=20261202g" defer></script>
+  <script src="/assets/js/main.js?v=20261202j" defer></script>
 </body>
 </html>

@@ -13,18 +13,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <title>Comunidad · Pineapple VA</title>
   <meta name="description" content="Pineapple empezó en el Safa-Grial, en Valladolid. Cómo trabajamos, dónde probar lo que hacemos y cómo participar.">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="author" content="Pineapple VA">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#131007">
+  <link rel="alternate" type="application/rss+xml" title="Blog de Pineapple VA" href="/blog/feed.xml">
   <link rel="canonical" href="https://pineappleva.github.io/comunidad/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pineapple VA">
-  <meta property="og:title" content="Comunidad · Pineapple">
+  <meta property="og:title" content="Comunidad · Pineapple VA">
   <meta property="og:description" content="Pineapple empezó en el Safa-Grial, en Valladolid. Cómo trabajamos y cómo participar.">
-  <meta property="og:url" content="https://pineappleva.github.io/comunidad">
-  <meta property="og:image" content="https://pineappleva.github.io/assets/img/icon-512.png">
+  <meta property="og:url" content="https://pineappleva.github.io/comunidad/">
+  <meta property="og:image" content="https://pineappleva.github.io/assets/img/og-pineapple.png">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@pineapplevacorp">
+  <meta name="twitter:title" content="Comunidad · Pineapple VA">
+  <meta name="twitter:description" content="Pineapple empezó en el Safa-Grial, en Valladolid. Cómo trabajamos, dónde probar lo que hacemos y cómo participar.">
+  <meta name="twitter:image:alt" content="Pineapple VA: webs y herramientas para colegios">
+  <meta name="twitter:image" content="https://pineappleva.github.io/assets/img/og-pineapple.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pineapple VA: webs y herramientas para colegios">
 
   <link rel="icon" type="image/png" href="/assets/img/pineapple.png">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
@@ -35,20 +45,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     (function () {
       var t = null;
       try { t = localStorage.getItem('pa-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'light';
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#f7f6f2' : '#0b0b09');
+      if (m) m.setAttribute('content', t === 'light' ? '#fbfbfa' : '#131007');
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261202g">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261202j">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://pineappleva.github.io/"},{"@type":"ListItem","position":2,"name":"Comunidad","item":"https://pineappleva.github.io/comunidad/"}]},{"@type":"AboutPage","@id":"https://pineappleva.github.io/comunidad/#page","url":"https://pineappleva.github.io/comunidad/","name":"Comunidad","description":"Pineapple empezó en el Safa-Grial, en Valladolid. Cómo trabajamos, dónde probar lo que hacemos y cómo participar.","inLanguage":"es","about":{"@type":"Organization","name":"Pineapple VA","url":"https://pineappleva.github.io/"}}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM"
+<noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-TTN7X5RM"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
@@ -58,7 +68,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Pineapple — inicio">
-        <span translate="no">Pineapple</span>
+            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
+            <span translate="no">Pineapple</span>
       </a>
 
       <nav id="siteNav" class="main-nav" aria-label="Navegación principal">
@@ -66,11 +77,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/">Inicio</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li class="dropdown">
-            <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="infoMenu">
               Información
               <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <ul class="dropdown-menu" hidden>
+            <ul id="infoMenu" class="dropdown-menu" hidden>
               <li><a href="/proyectos/">Proyectos</a></li>
               <li><a href="/comunidad/" aria-current="page">Comunidad</a></li>
               <li><a href="/equipo/">Equipo</a></li>
@@ -116,7 +127,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="value-row">
             <span class="num">02</span>
             <h3>Pruebas con uso real</h3>
-            <p>Study+ se usa a diario en el Safa-Grial. Better Discovery es una galería abierta para publicar y descubrir creaciones HTML.</p>
+            <p>Study+ se usa a diario en el Safa-Grial. Lo que funciona en clase se queda; lo que no, se aparca y se cuenta.</p>
           </div>
           <div class="value-row">
             <span class="num">03</span>
@@ -154,8 +165,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ======================= Pie ======================= -->
   <footer class="site-footer">
     <div class="wrap footer-grid">
+      <h2 class="sr-only">Más en el sitio</h2>
       <div class="footer-brand">
         <a class="brand" href="/">
+            <img src="/assets/img/pineapple.png" alt="" width="22" height="22" decoding="async">
             <span translate="no">Pineapple</span>
         </a>
         <p class="footer-note">Hecho en Valladolid por <strong>Pineapple VA</strong>.<br>
@@ -179,7 +192,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Proyectos</h3>
         <ul>
           <li><a href="/proyectos/study-plus/">Study+</a></li>
-          <li><a href="/proyectos/better-discovery/">Better Discovery</a></li>
+          <li><a href="/proyectos/better-discovery/">Better Discovery</a> <span class="footer-tag">exploración</span></li>
         </ul>
       </nav>
 
@@ -204,6 +217,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="/assets/js/main.js?v=20261202g" defer></script>
+  <script src="/assets/js/main.js?v=20261202j" defer></script>
 </body>
 </html>
